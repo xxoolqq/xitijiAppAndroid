@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Quark camera palette (sampled from the reference screenshots) -->
+    <color name="qk_blue">#FF2E6CF6</color>
+    <color name="qk_blue_pressed">#FF245BD6</color>
+    <color name="qk_bg">#FF000000</color>
+    <color name="qk_panel">#E63B3B3D</color>
+    <color name="qk_panel_pill">#E62A2A2C</color>
+    <color name="qk_divider">#40FFFFFF</color>
+
+    <color name="qk_text_primary">#FFFFFFFF</color>
+    <color name="qk_text_secondary">#FFC7CAD0</color>
+    <color name="qk_text_tertiary">#FF8A8D93</color>
+    <color name="qk_tab_unselected">#FF9A9DA3</color>
+
+    <color name="qk_badge_red">#FFFF3B30</color>
+    <color name="qk_badge_blue">#FF2E6CF6</color>
+    <color name="qk_scrim">#99000000</color>
+
+    <color name="qk_dashed_stroke">#F2FFFFFF</color>
+    <color name="qk_dashed_fill">#0DFFFFFF</color>
+
+    <color name="qk_shutter_inner">#FF2E2E2E</color>
+    <color name="qk_doc_page">#FFFDFDFB</color>
+    <color name="qk_doc_line">#FFB9BDC4</color>
+    <color name="qk_crop_dim">#8C000000</color>
+    <color name="qk_crop_bracket">#FFFFFFFF</color>
+
+    <!-- 习题记 mini-program palette -->
+    <color name="ctb_bg">#FFF5F7FB</color>
+    <color name="ctb_bg_soft">#FFEEF2FF</color>
+    <color name="ctb_card">#FFFFFFFF</color>
+    <color name="ctb_blue">#FF2F6FED</color>
+    <color name="ctb_blue_light">#FF4F8EF7</color>
+    <color name="ctb_blue_pale">#FF60A5FA</color>
+    <color name="ctb_blue_soft">#FFEAF1FF</color>
+    <color name="ctb_text">#FF1F2937</color>
+    <color name="ctb_text_2">#FF6B7280</color>
+    <color name="ctb_text_3">#FF9CA3AF</color>
+    <color name="ctb_text_4">#FF374151</color>
+    <color name="ctb_text_5">#FF4B5563</color>
+    <color name="ctb_text_6">#FF5B6472</color>
+    <color name="ctb_border">#FFE2E8F0</color>
+    <color name="ctb_border_2">#FFE5E9F2</color>
+    <color name="ctb_border_3">#FFD8DFEB</color>
+    <color name="ctb_divider">#FFF1F5F9</color>
+    <color name="ctb_input_bg">#FFF9FAFB</color>
+    <color name="ctb_danger">#FFDC2626</color>
+    <color name="ctb_violet">#FF6D5CE8</color>
+    <color name="ctb_violet_2">#FF8B7BF5</color>
+    <color name="ctb_violet_3">#FFB3A6FB</color>
+    <color name="ctb_violet_soft">#FFF5F3FF</color>
+    <color name="ctb_indigo">#FF6366F1</color>
+    <color name="ctb_indigo_soft">#FFEEF2FF</color>
+    <color name="ctb_gray_soft">#FFEEF2F7</color>
+    <color name="ctb_gray_text">#FF7C8AA0</color>
+    <color name="ctb_green_text">#FF0E9F6E</color>
+    <color name="ctb_purple_deep">#FF5B21B6</color>
+    <color name="ctb_school_text">#FF4C1D95</color>
+    <color name="ctb_green">#FF059669</color>
+    <color name="ctb_green_soft">#FFECFDF5</color>
+    <color name="ctb_amber">#FFC47F17</color>
+    <color name="ctb_amber_soft">#FFFDF3E3</color>
+    <color name="ctb_scrim">#730F1624</color>
+</resources>
+

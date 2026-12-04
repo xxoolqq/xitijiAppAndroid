@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">习题记</string>
+
+    <!-- Screen 1: camera home -->
+    <string name="qk_title">夸克相机</string>
+    <string name="mode_whole">拍整页</string>
+    <string name="mode_single">拍单题</string>
+    <string name="mode_guide">拍教辅</string>
+    <string name="mode_wrong">录错题</string>
+
+    <string name="home_float_search">悬浮窗搜题</string>
+    <string name="home_more_settings">更多设置</string>
+
+    <string name="box_hint">拍题秒解 又快又准</string>
+
+    <string name="quick_deep">深度解题</string>
+    <string name="quick_fast">极速拍题</string>
+    <string name="badge_new">新</string>
+    <string name="badge_double_ask">双击问</string>
+    <string name="icon_ai">AI</string>
+
+    <string name="tab_translate">翻译</string>
+    <string name="tab_correct">批改</string>
+    <string name="tab_question">拍题</string>
+    <string name="tab_ask_ai">拍照问夸克</string>
+    <string name="tab_scan">扫描文件</string>
+
+    <string name="action_history">历史错题</string>
+    <string name="action_study">学习频道</string>
+    <string name="action_float_search">悬浮窗搜题</string>
+    <string name="action_album">相册导入</string>
+
+    <!-- Screen 2: capture / crop -->
+    <string name="crop_hint">每次只框一道题，效果更好哦</string>
+    <string name="crop_retake">重拍</string>
+    <string name="crop_rotate">旋转</string>
+    <string name="crop_confirm">完成</string>
+
+    <string name="cd_close">关闭</string>
+    <string name="cd_scan">扫一扫</string>
+    <string name="cd_collapse">收起</string>
+    <string name="cd_capture">拍照</string>
+    <string name="cd_album_thumb">相册</string>
+</resources>
+

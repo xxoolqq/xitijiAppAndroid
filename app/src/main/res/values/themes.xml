@@ -1,0 +1,55 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 习题记：light, edge-to-edge, no action bar. -->
+    <style name="Theme.Ctb" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/ctb_blue</item>
+        <item name="colorPrimaryVariant">@color/ctb_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/ctb_blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="android:windowBackground">@color/ctb_bg</item>
+        <item name="android:colorBackground">@color/ctb_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">@color/ctb_text</item>
+        <item name="android:textColorSecondary">@color/ctb_text_2</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Ctb.Dialog</item>
+        <item name="android:windowAnimationStyle">@style/Theme.Ctb.WindowAnimation</item>
+    </style>
+
+    <style name="Theme.Ctb.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">@color/ctb_blue</item>
+        <item name="android:textColorPrimary">@color/ctb_text</item>
+        <item name="android:background">@color/white</item>
+    </style>
+
+    <style name="Theme.Ctb.WindowAnimation">
+        <item name="android:activityOpenEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityOpenExitAnimation">@android:anim/fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityCloseExitAnimation">@android:anim/fade_out</item>
+    </style>
+
+    <!-- Camera app: dark, edge-to-edge, no action bar. -->
+    <style name="Theme.XitijiApp" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/qk_blue</item>
+        <item name="colorPrimaryVariant">@color/qk_blue_pressed</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/qk_blue</item>
+        <item name="colorSecondaryVariant">@color/qk_blue_pressed</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <item name="android:windowBackground">@color/qk_bg</item>
+        <item name="android:colorBackground">@color/qk_bg</item>
+        <item name="android:statusBarColor">@color/qk_bg</item>
+        <item name="android:navigationBarColor">@color/qk_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">@color/qk_text_primary</item>
+        <item name="android:textColorSecondary">@color/qk_text_secondary</item>
+    </style>
+</resources>
+

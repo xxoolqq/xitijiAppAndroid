@@ -1,0 +1,1692 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ctb_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:background="@color/ctb_bg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="习题记"
+                android:textColor="@color/ctb_text"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ScrollView
+                android:id="@+id/contentScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+            <FrameLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="24dp"
+                android:paddingTop="24dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="160dp">
+
+                <!-- 提交 -->
+                <LinearLayout
+                    android:id="@+id/viewSubmit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card"
+                        android:elevation="2dp"
+                        android:orientation="vertical"
+                        android:outlineAmbientShadowColor="#123F3F7E"
+                        android:outlineSpotShadowColor="#123F3F7E"
+                        android:paddingStart="32dp"
+                        android:paddingTop="28dp"
+                        android:paddingEnd="32dp"
+                        android:paddingBottom="28dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="24dp"
+                            android:text="提交对象"
+                            android:textColor="@color/ctb_text_4"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="20dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="110dp"
+                                android:layout_height="wrap_content"
+                                android:text="孩子"
+                                android:textColor="@color/ctb_text_5"
+                                android:textSize="28sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/childPicker"
+                                style="@style/Ctb.Picker"
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_weight="1"
+                                android:layout_marginBottom="0dp"
+                                android:background="@drawable/bg_input_alt"
+                                android:includeFontPadding="false"
+                                android:text="加载中…" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="110dp"
+                                android:layout_height="wrap_content"
+                                android:text="班级"
+                                android:textColor="@color/ctb_text_5"
+                                android:textSize="28sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/classPicker"
+                                style="@style/Ctb.Picker"
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_weight="1"
+                                android:layout_marginBottom="0dp"
+                                android:background="@drawable/bg_input_alt"
+                                android:includeFontPadding="false"
+                                android:text="未加入班级" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/childHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="还没有关联孩子，请先在「关联学生」里添加"
+                            android:textColor="@color/ctb_text_2"
+                            android:textSize="24sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card"
+                        android:elevation="2dp"
+                        android:orientation="vertical"
+                        android:outlineAmbientShadowColor="#123F3F7E"
+                        android:outlineSpotShadowColor="#123F3F7E"
+                        android:paddingStart="32dp"
+                        android:paddingTop="36dp"
+                        android:paddingEnd="32dp"
+                        android:paddingBottom="36dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="班级发布的编码映射"
+                                android:textColor="@color/ctb_text_4"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/manualCodeLink"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingTop="8dp"
+                                android:paddingBottom="8dp"
+                                android:text="手输题码"
+                                android:textColor="@color/ctb_blue"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/mapState"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:paddingStart="20dp"
+                            android:paddingTop="60dp"
+                            android:paddingEnd="20dp"
+                            android:paddingBottom="60dp"
+                            android:text="加载中…"
+                            android:textColor="@color/ctb_text_3"
+                            android:textSize="27sp" />
+
+                        <LinearLayout
+                            android:id="@+id/mapList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:id="@+id/mapPager"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingTop="20dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:id="@+id/pagerPrev"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_soft"
+                                android:paddingStart="22dp"
+                                android:paddingTop="10dp"
+                                android:paddingEnd="22dp"
+                                android:paddingBottom="10dp"
+                                android:text="上一页"
+                                android:textColor="@color/ctb_blue"
+                                android:textSize="25sp" />
+
+                            <TextView
+                                android:id="@+id/pagerText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="24dp"
+                                android:layout_marginEnd="24dp"
+                                android:text="1 / 1"
+                                android:textColor="@color/ctb_text_2"
+                                android:textSize="25sp" />
+
+                            <TextView
+                                android:id="@+id/pagerNext"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_soft"
+                                android:paddingStart="22dp"
+                                android:paddingTop="10dp"
+                                android:paddingEnd="22dp"
+                                android:paddingBottom="10dp"
+                                android:text="下一页"
+                                android:textColor="@color/ctb_blue"
+                                android:textSize="25sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 下载 -->
+                <LinearLayout
+                    android:id="@+id/viewDownload"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/bg_hero_blue"
+                        android:elevation="4dp"
+                        android:outlineAmbientShadowColor="#333F6FED"
+                        android:outlineSpotShadowColor="#333F6FED"
+                        android:padding="36dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingEnd="110dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="下载习题记"
+                                android:textColor="@color/white"
+                                android:textSize="36sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:lineSpacingExtra="4dp"
+                                android:text="按科目与时间范围，把孩子的错题整理成 Markdown 文件"
+                                android:textColor="#D9FFFFFF"
+                                android:textSize="25sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="92dp"
+                            android:layout_height="92dp"
+                            android:layout_gravity="end|top"
+                            android:background="@drawable/bg_hero_icon"
+                            android:gravity="center"
+                            android:text="下"
+                            android:textColor="@color/white"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/bg_card"
+                        android:elevation="2dp"
+                        android:orientation="vertical"
+                        android:outlineAmbientShadowColor="#123F3F7E"
+                        android:outlineSpotShadowColor="#123F3F7E"
+                        android:paddingStart="32dp"
+                        android:paddingTop="28dp"
+                        android:paddingEnd="32dp"
+                        android:paddingBottom="28dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="24dp"
+                            android:text="下载对象"
+                            android:textColor="@color/ctb_text_4"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="110dp"
+                                android:layout_height="wrap_content"
+                                android:text="孩子"
+                                android:textColor="@color/ctb_text_5"
+                                android:textSize="28sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/dlChildPicker"
+                                style="@style/Ctb.Picker"
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_weight="1"
+                                android:layout_marginBottom="0dp"
+                                android:background="@drawable/bg_input_alt"
+                                android:includeFontPadding="false"
+                                android:text="加载中…" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/dlChildMeta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:textColor="@color/ctb_text_2"
+                            android:textSize="24sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/dlChildHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="还没有关联孩子，请先在「关联学生」里添加"
+                            android:textColor="@color/ctb_text_2"
+                            android:textSize="24sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card"
+                        android:elevation="2dp"
+                        android:orientation="vertical"
+                        android:outlineAmbientShadowColor="#123F3F7E"
+                        android:outlineSpotShadowColor="#123F3F7E"
+                        android:paddingStart="32dp"
+                        android:paddingTop="36dp"
+                        android:paddingEnd="32dp"
+                        android:paddingBottom="36dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:text="下载范围"
+                            android:textColor="@color/ctb_text_4"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="16dp">
+
+                            <TextView
+                                android:layout_width="88dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:text="科目"
+                                android:textColor="@color/ctb_text_5"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+
+                            <org.teyoo.xitijiapp.widget.FlowLayout
+                                android:id="@+id/courseChips"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:background="@color/ctb_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="24dp">
+
+                            <TextView
+                                android:layout_width="88dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:text="时间"
+                                android:textColor="@color/ctb_text_5"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+
+                            <org.teyoo.xitijiapp.widget.FlowLayout
+                                android:id="@+id/rangeChips"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/customRangeRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="88dp"
+                                android:layout_height="wrap_content" />
+
+                            <TextView
+                                android:id="@+id/beginDateText"
+                                android:layout_width="0dp"
+                                android:layout_height="84dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_date"
+                                android:gravity="center_vertical"
+                                android:paddingStart="20dp"
+                                android:paddingEnd="20dp"
+                                android:text="开始日期"
+                                android:textColor="@color/ctb_text"
+                                android:textSize="26sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:layout_marginStart="12dp"
+                                android:layout_marginEnd="12dp"
+                                android:text="至"
+                                android:textColor="@color/ctb_text_3"
+                                android:textSize="24sp" />
+
+                            <TextView
+                                android:id="@+id/endDateText"
+                                android:layout_width="0dp"
+                                android:layout_height="84dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_date"
+                                android:gravity="center_vertical"
+                                android:paddingStart="20dp"
+                                android:paddingEnd="20dp"
+                                android:text="结束日期"
+                                android:textColor="@color/ctb_text"
+                                android:textSize="26sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:layout_marginTop="12dp"
+                            android:background="@color/ctb_divider" />
+
+                        <TextView
+                            android:id="@+id/downloadSummary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="24dp"
+                            android:layout_marginBottom="20dp"
+                            android:textColor="@color/ctb_text_2"
+                            android:textSize="24sp" />
+
+                        <TextView
+                            android:id="@+id/downloadBtn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="76dp"
+                            android:layout_gravity="center_horizontal"
+                            android:background="@drawable/bg_btn_blue"
+                            android:elevation="4dp"
+                            android:gravity="center"
+                            android:outlineAmbientShadowColor="#331F6FED"
+                            android:outlineSpotShadowColor="#331F6FED"
+                            android:paddingStart="36dp"
+                            android:paddingEnd="36dp"
+                            android:text="下载错题 MD 文件"
+                            android:textColor="@color/white"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:lineSpacingExtra="5dp"
+                            android:text="导出为 Markdown 文本，含题号与题目内容；会员账号额外附带答案解析。单次时间跨度不超过 30 天。"
+                            android:textColor="@color/ctb_text_3"
+                            android:textSize="22sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 关联学生 -->
+                <LinearLayout
+                    android:id="@+id/viewChild"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/bg_hero_violet"
+                        android:elevation="4dp"
+                        android:outlineAmbientShadowColor="#336D5CE8"
+                        android:outlineSpotShadowColor="#336D5CE8"
+                        android:padding="36dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingEnd="110dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="关联学生"
+                                android:textColor="@color/white"
+                                android:textSize="36sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:lineSpacingExtra="4dp"
+                                android:text="孩子挂在当前账号下，关联后可在提交、下载等功能里按孩子使用"
+                                android:textColor="#D9FFFFFF"
+                                android:textSize="25sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="92dp"
+                            android:layout_height="92dp"
+                            android:layout_gravity="end|top"
+                            android:background="@drawable/bg_hero_icon"
+                            android:gravity="center"
+                            android:text="生"
+                            android:textColor="@color/white"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/bg_card"
+                        android:elevation="2dp"
+                        android:orientation="vertical"
+                        android:outlineAmbientShadowColor="#123F3F7E"
+                        android:outlineSpotShadowColor="#123F3F7E"
+                        android:paddingStart="32dp"
+                        android:paddingTop="36dp"
+                        android:paddingEnd="32dp"
+                        android:paddingBottom="36dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="我的孩子"
+                                android:textColor="@color/ctb_text_4"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/refreshChildren"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingTop="8dp"
+                                android:paddingBottom="8dp"
+                                android:text="刷新"
+                                android:textColor="@color/ctb_blue"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/childEmpty"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:paddingTop="60dp"
+                            android:paddingBottom="60dp"
+                            android:text="加载中…"
+                            android:textColor="@color/ctb_text_3"
+                            android:textSize="26sp" />
+
+                        <LinearLayout
+                            android:id="@+id/childListContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card"
+                        android:elevation="2dp"
+                        android:orientation="vertical"
+                        android:outlineAmbientShadowColor="#123F3F7E"
+                        android:outlineSpotShadowColor="#123F3F7E"
+                        android:paddingStart="32dp"
+                        android:paddingTop="36dp"
+                        android:paddingEnd="32dp"
+                        android:paddingBottom="36dp">
+
+                        <LinearLayout
+                            android:id="@+id/childFormToggle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="新增孩子"
+                                android:textColor="@color/ctb_text_4"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/childFormToggleHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="展开"
+                                android:textColor="@color/ctb_text_3"
+                                android:textSize="24sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/childFormContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="28dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                style="@style/Ctb.LabelSmall"
+                                android:text="孩子姓名" />
+
+                            <EditText
+                                android:id="@+id/childNameInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:layout_marginBottom="24dp"
+                                android:background="@drawable/bg_input_alt"
+                                android:gravity="center_vertical"
+                                android:hint="请输入孩子姓名"
+                                android:includeFontPadding="false"
+                                android:maxLength="6"
+                                android:paddingStart="24dp"
+                                android:paddingEnd="24dp"
+                                android:singleLine="true"
+                                android:textColor="@color/ctb_text"
+                                android:textColorHint="@color/ctb_text_3"
+                                android:textSize="30sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginEnd="20dp"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Ctb.LabelSmall"
+                                        android:text="年级" />
+
+                                    <TextView
+                                        android:id="@+id/levelPicker"
+                                        style="@style/Ctb.PickerSmall"
+                                        android:text="一年级" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Ctb.LabelSmall"
+                                        android:text="性别" />
+
+                                    <TextView
+                                        android:id="@+id/genderPicker"
+                                        style="@style/Ctb.PickerSmall"
+                                        android:text="男" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginEnd="20dp"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Ctb.LabelSmall"
+                                        android:text="省份" />
+
+                                    <TextView
+                                        android:id="@+id/provincePicker"
+                                        style="@style/Ctb.PickerSmall"
+                                        android:text="山东省" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Ctb.LabelSmall"
+                                        android:text="城市" />
+
+                                    <TextView
+                                        android:id="@+id/cityPicker"
+                                        style="@style/Ctb.PickerSmall"
+                                        android:text="临沂市" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <TextView
+                                style="@style/Ctb.LabelSmall"
+                                android:text="县区" />
+
+                            <TextView
+                                android:id="@+id/districtPicker"
+                                style="@style/Ctb.PickerSmall"
+                                android:text="兰陵县" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="12dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="学校代码"
+                                    android:textColor="@color/ctb_purple_deep"
+                                    android:textSize="24sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/childSchoolHelp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingBottom="4dp"
+                                    android:text="（如何获取？）"
+                                    android:textColor="#FF6D5CE8"
+                                    android:textSize="22sp" />
+                            </LinearLayout>
+
+                            <EditText
+                                android:id="@+id/childSchoolInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:layout_marginBottom="24dp"
+                                android:background="@drawable/bg_input_alt"
+                                android:gravity="center_vertical"
+                                android:hint="重要，必填，4-6 位数字"
+                                android:includeFontPadding="false"
+                                android:inputType="number"
+                                android:maxLength="6"
+                                android:paddingStart="24dp"
+                                android:paddingEnd="24dp"
+                                android:singleLine="true"
+                                android:textColor="@color/ctb_text"
+                                android:textColorHint="@color/ctb_text_3"
+                                android:textSize="30sp" />
+
+                            <TextView
+                                android:id="@+id/childSchoolTip"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="24dp"
+                                android:background="@drawable/bg_school_tip"
+                                android:lineSpacingExtra="5dp"
+                                android:paddingStart="20dp"
+                                android:paddingTop="18dp"
+                                android:paddingEnd="20dp"
+                                android:paddingBottom="18dp"
+                                android:text="学校代码为 4-6 位数字，由学校统一分配。可向班主任、教务处或学校管理员索取，代码需与学校档案一致，否则会提示「学校代码不存在」。"
+                                android:textColor="@color/ctb_school_text"
+                                android:textSize="23sp"
+                                android:visibility="gone" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="12dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="身份证号"
+                                    android:textColor="@color/ctb_text_5"
+                                    android:textSize="24sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:text="选填"
+                                    android:textColor="@color/ctb_text_3"
+                                    android:textSize="22sp" />
+                            </LinearLayout>
+
+                            <EditText
+                                android:id="@+id/childCardInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:layout_marginBottom="24dp"
+                                android:background="@drawable/bg_input_alt"
+                                android:gravity="center_vertical"
+                                android:hint="选填，用于核对身份"
+                                android:includeFontPadding="false"
+                                android:maxLength="18"
+                                android:paddingStart="24dp"
+                                android:paddingEnd="24dp"
+                                android:singleLine="true"
+                                android:textColor="@color/ctb_text"
+                                android:textColorHint="@color/ctb_text_3"
+                                android:textSize="30sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="92dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/childResetBtn"
+                                    android:layout_width="184dp"
+                                    android:layout_height="92dp"
+                                    android:background="@drawable/bg_btn_ghost"
+                                    android:gravity="center"
+                                    android:text="重置"
+                                    android:textColor="@color/ctb_text_4"
+                                    android:textSize="30sp"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/childSubmitWrap"
+                                    android:layout_width="0dp"
+                                    android:layout_height="92dp"
+                                    android:layout_marginStart="16dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/bg_btn_blue">
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal">
+
+                                        <ProgressBar
+                                            android:id="@+id/childSubmitSpinner"
+                                            android:layout_width="28dp"
+                                            android:layout_height="28dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:indeterminateTint="@color/white"
+                                            android:visibility="gone" />
+
+                                        <TextView
+                                            android:id="@+id/childSubmitBtn"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:includeFontPadding="false"
+                                            android:text="关联"
+                                            android:textColor="@color/white"
+                                            android:textSize="30sp"
+                                            android:textStyle="bold" />
+                                    </LinearLayout>
+                                </FrameLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 我 -->
+                <LinearLayout
+                    android:id="@+id/viewMe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:background="@drawable/bg_hero_violet"
+                        android:elevation="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:outlineAmbientShadowColor="#336D5CE8"
+                        android:outlineSpotShadowColor="#336D5CE8"
+                        android:paddingStart="32dp"
+                        android:paddingTop="36dp"
+                        android:paddingEnd="32dp"
+                        android:paddingBottom="36dp">
+
+                        <TextView
+                            android:id="@+id/meAvatar"
+                            android:layout_width="104dp"
+                            android:layout_height="104dp"
+                            android:background="@drawable/bg_avatar_translucent"
+                            android:gravity="center"
+                            android:text="未"
+                            android:textColor="@color/white"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="24dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/meName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:singleLine="true"
+                                android:text="未登录"
+                                android:textColor="@color/white"
+                                android:textSize="34sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/meRole"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="—"
+                                android:textColor="#D1FFFFFF"
+                                android:textSize="24sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/meCode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_translucent"
+                            android:paddingStart="18dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="18dp"
+                            android:paddingBottom="8dp"
+                            android:text="-"
+                            android:textColor="@color/white"
+                            android:textSize="22sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card_36"
+                        android:elevation="2dp"
+                        android:orientation="vertical"
+                        android:outlineAmbientShadowColor="#123F3F7E"
+                        android:outlineSpotShadowColor="#123F3F7E"
+                        android:paddingStart="28dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="28dp"
+                        android:paddingBottom="8dp">
+
+                        <LinearLayout
+                            android:id="@+id/menuProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="28dp"
+                            android:paddingBottom="28dp">
+
+                            <TextView
+                                android:layout_width="72dp"
+                                android:layout_height="72dp"
+                                android:background="@drawable/bg_me_icon"
+                                android:gravity="center"
+                                android:text="信"
+                                android:textColor="#FF4F6EF7"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="24dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="个人信息"
+                                    android:textColor="@color/ctb_text"
+                                    android:textSize="29sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:text="姓名、昵称、学校与所在地区"
+                                    android:textColor="@color/ctb_text_3"
+                                    android:textSize="23sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="›"
+                                android:textColor="#FFC7D0DB"
+                                android:textSize="36sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:background="@drawable/bg_dashed_divider" />
+
+                        <LinearLayout
+                            android:id="@+id/menuAccount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="28dp"
+                            android:paddingBottom="28dp">
+
+                            <TextView
+                                android:layout_width="72dp"
+                                android:layout_height="72dp"
+                                android:background="@drawable/bg_me_icon_violet"
+                                android:gravity="center"
+                                android:text="账"
+                                android:textColor="@color/ctb_violet"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="24dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="账户管理"
+                                    android:textColor="@color/ctb_text"
+                                    android:textSize="29sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:text="密码、手机、密保与邮箱"
+                                    android:textColor="@color/ctb_text_3"
+                                    android:textSize="23sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="›"
+                                android:textColor="#FFC7D0DB"
+                                android:textSize="36sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:background="@drawable/bg_dashed_divider" />
+
+                        <LinearLayout
+                            android:id="@+id/menuChildren"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="28dp"
+                            android:paddingBottom="28dp">
+
+                            <TextView
+                                android:layout_width="72dp"
+                                android:layout_height="72dp"
+                                android:background="@drawable/bg_me_icon_green"
+                                android:gravity="center"
+                                android:text="孩"
+                                android:textColor="@color/ctb_green"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="24dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="孩子信息"
+                                    android:textColor="@color/ctb_text"
+                                    android:textSize="29sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:text="查看并修改孩子的档案资料"
+                                    android:textColor="@color/ctb_text_3"
+                                    android:textSize="23sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="›"
+                                android:textColor="#FFC7D0DB"
+                                android:textSize="36sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:background="@drawable/bg_dashed_divider" />
+
+                        <LinearLayout
+                            android:id="@+id/menuCamera"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="28dp"
+                            android:paddingBottom="28dp">
+
+                            <TextView
+                                android:layout_width="72dp"
+                                android:layout_height="72dp"
+                                android:background="@drawable/bg_me_icon_amber"
+                                android:gravity="center"
+                                android:text="拍"
+                                android:textColor="#FFB45309"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="24dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="拍题相机"
+                                    android:textColor="@color/ctb_text"
+                                    android:textSize="29sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:text="拍照、裁剪并保存图片"
+                                    android:textColor="@color/ctb_text_3"
+                                    android:textSize="23sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="›"
+                                android:textColor="#FFC7D0DB"
+                                android:textSize="36sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="32dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginBottom="24dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp"
+                        android:text="账号资料与孩子信息仅自己可见"
+                        android:textColor="#FFA9B3C1"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:id="@+id/logoutBtn"
+                        android:layout_width="200dp"
+                        android:layout_height="64dp"
+                        android:layout_gravity="center_horizontal"
+                        android:gravity="center"
+                        android:text="退出登录"
+                        android:textColor="#FFA3ADBB"
+                        android:textSize="24sp" />
+                </LinearLayout>
+            </FrameLayout>
+            </ScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabBar"
+        android:layout_width="match_parent"
+        android:layout_height="116dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_tabbar"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/tabSubmitItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabSubmitIcon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_tab_icon_on"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="提"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabSubmitLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="提交"
+                android:textColor="@color/ctb_blue"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabDownloadItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabDownloadIcon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_tab_icon"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="下"
+                android:textColor="#FF9AA3B2"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabDownloadLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="下载"
+                android:textColor="#FF9AA3B2"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabChildItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabChildIcon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_tab_icon"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="生"
+                android:textColor="#FF9AA3B2"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabChildLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="关联学生"
+                android:textColor="#FF9AA3B2"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabMeItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabMeIcon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_tab_icon"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="我"
+                android:textColor="#FF9AA3B2"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabMeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="我"
+                android:textColor="#FF9AA3B2"
+                android:textSize="22sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 申请加入班级弹层 -->
+    <FrameLayout
+        android:id="@+id/applyMask"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/ctb_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/applySheet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_sheet"
+            android:clickable="true"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="36dp"
+                android:paddingTop="32dp"
+                android:paddingEnd="36dp"
+                android:paddingBottom="24dp">
+
+                <TextView
+                    android:id="@+id/applyTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="申请加入"
+                    android:textColor="@color/ctb_text"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/applyClose"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_sheet_close"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="#FF64748B"
+                    android:textSize="36sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="36dp"
+                android:paddingEnd="36dp"
+                android:paddingBottom="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="班级代码"
+                    android:textColor="@color/ctb_text_5"
+                    android:textSize="24sp" />
+
+                <EditText
+                    android:id="@+id/applyCodeInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:background="@drawable/bg_input_alt"
+                    android:gravity="center_vertical"
+                    android:hint="输入班级数字代码"
+                    android:includeFontPadding="false"
+                    android:inputType="number"
+                    android:maxLength="7"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ctb_text"
+                    android:textColorHint="@color/ctb_text_3"
+                    android:textSize="30sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="提交后需班级老师审核通过，通过后才会出现在「已加入班级」里。"
+                    android:textColor="@color/ctb_text_3"
+                    android:textSize="24sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/ctb_divider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="36dp"
+                android:paddingTop="24dp"
+                android:paddingEnd="36dp"
+                android:paddingBottom="24dp">
+
+                <TextView
+                    android:id="@+id/applyCancelBtn"
+                    android:layout_width="184dp"
+                    android:layout_height="92dp"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:gravity="center"
+                    android:text="取消"
+                    android:textColor="@color/ctb_text_4"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+
+                <FrameLayout
+                    android:id="@+id/applySubmitWrap"
+                    android:layout_width="0dp"
+                    android:layout_height="92dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_blue">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ProgressBar
+                            android:id="@+id/applySubmitSpinner"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_marginEnd="10dp"
+                            android:indeterminateTint="@color/white"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/applySubmitBtn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:includeFontPadding="false"
+                            android:text="提交申请"
+                            android:textColor="@color/white"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 已加入班级弹层 -->
+    <FrameLayout
+        android:id="@+id/joinedMask"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/ctb_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/joinedSheet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_sheet"
+            android:clickable="true"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="36dp"
+                android:paddingTop="32dp"
+                android:paddingEnd="36dp"
+                android:paddingBottom="24dp">
+
+                <TextView
+                    android:id="@+id/joinedTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="已加入的班级"
+                    android:textColor="@color/ctb_text"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/joinedClose"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_sheet_close"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="#FF64748B"
+                    android:textSize="36sp" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:overScrollMode="never"
+                android:paddingStart="36dp"
+                android:paddingEnd="36dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/joinedEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:paddingTop="52dp"
+                        android:paddingBottom="52dp"
+                        android:text="正在加载…"
+                        android:textColor="@color/ctb_text_3"
+                        android:textSize="26sp" />
+
+                    <LinearLayout
+                        android:id="@+id/joinedListContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </ScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/ctb_divider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="36dp"
+                android:paddingTop="24dp"
+                android:paddingEnd="36dp"
+                android:paddingBottom="24dp">
+
+                <TextView
+                    android:id="@+id/joinedDoneBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="92dp"
+                    android:background="@drawable/bg_btn_blue"
+                    android:gravity="center"
+                    android:text="关闭"
+                    android:textColor="@color/white"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>
+
