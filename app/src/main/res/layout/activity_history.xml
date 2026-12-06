@@ -85,22 +85,6 @@
             android:text="学科"
             android:textColor="#FF374151"
             android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/methodFilter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_history_chip"
-            android:drawableEnd="@drawable/ic_chevron_down"
-            android:drawablePadding="3dp"
-            android:paddingStart="10dp"
-            android:paddingTop="5dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="5dp"
-            android:text="搜题方式"
-            android:textColor="#FF374151"
-            android:textSize="13sp" />
     </LinearLayout>
 
     <ScrollView

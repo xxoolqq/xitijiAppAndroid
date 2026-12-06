@@ -2,8 +2,10 @@ package org.teyoo.xitijiapp
 
 import android.app.Dialog
 import android.app.ProgressDialog
+import android.content.ActivityNotFoundException
+import android.content.ContentUris
 import android.content.ContentValues
-import android.content.res.ColorStateList
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -13,19 +15,19 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.provider.DocumentsContract
 import android.provider.MediaStore
+import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
-import android.widget.ProgressBar
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -56,7 +58,6 @@ class HistoryActivity : AppCompatActivity() {
     private lateinit var filterRow: View
     private lateinit var timeFilter: TextView
     private lateinit var subjectFilter: TextView
-    private lateinit var methodFilter: TextView
     private lateinit var navWrongIcon: ImageView
     private lateinit var navWrongLabel: TextView
     private lateinit var navHistoryIcon: ImageView
@@ -73,7 +74,7 @@ class HistoryActivity : AppCompatActivity() {
     private var currentTab = "history"
     private var timeRange = 0
     private var subjectFilterValue = ""
-    private var methodFilterValue = ""
+    private var currentDeleteButton: View? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -110,7 +111,6 @@ class HistoryActivity : AppCompatActivity() {
         filterRow = findViewById(R.id.filterRow)
         timeFilter = findViewById(R.id.timeFilter)
         subjectFilter = findViewById(R.id.subjectFilter)
-        methodFilter = findViewById(R.id.methodFilter)
         navWrongIcon = findViewById(R.id.navWrongIcon)
         navWrongLabel = findViewById(R.id.navWrongLabel)
         navHistoryIcon = findViewById(R.id.navHistoryIcon)
@@ -120,7 +120,6 @@ class HistoryActivity : AppCompatActivity() {
         findViewById<View>(R.id.clearBtn).setOnClickListener { confirmClear() }
         timeFilter.setOnClickListener { pickTime() }
         subjectFilter.setOnClickListener { pickSubject() }
-        methodFilter.setOnClickListener { pickMethod() }
         findViewById<View>(R.id.navWrong).setOnClickListener { switchTab("history") }
         findViewById<View>(R.id.navHistory).setOnClickListener { showExportMenu() }
 
@@ -165,12 +164,12 @@ class HistoryActivity : AppCompatActivity() {
         }
         return records.filter { record ->
             record.createdAt >= threshold &&
-                (subjectFilterValue.isEmpty() || record.subject == subjectFilterValue) &&
-                (methodFilterValue.isEmpty() || record.method == methodFilterValue)
+                (subjectFilterValue.isEmpty() || record.subject == subjectFilterValue)
         }
     }
 
     private fun render() {
+        currentDeleteButton = null
         historyList.removeAllViews()
         if (currentTab == "wrong") {
             filterRow.visibility = View.GONE
@@ -255,6 +254,7 @@ class HistoryActivity : AppCompatActivity() {
             timeFmt.format(Date(record.createdAt))
 
         val image = card.findViewById<ImageView>(R.id.cardImage)
+        val deleteBtn = card.findViewById<View>(R.id.cardDelete)
         val uri = record.imageUri
         if (uri.isNotBlank()) {
             image.tag = uri
@@ -267,7 +267,58 @@ class HistoryActivity : AppCompatActivity() {
                 }
             }
         }
+
+        image.setOnLongClickListener {
+            currentDeleteButton?.visibility = View.GONE
+            deleteBtn.visibility = View.VISIBLE
+            currentDeleteButton = deleteBtn
+            true
+        }
+        image.setOnClickListener {
+            if (deleteBtn.visibility == View.VISIBLE) {
+                deleteBtn.visibility = View.GONE
+                if (currentDeleteButton === deleteBtn) currentDeleteButton = null
+            }
+        }
+        deleteBtn.setOnClickListener { confirmDelete(record) }
         return card
+    }
+
+    private fun confirmDelete(record: CaptureRecord) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("删除这道错题？")
+            .setMessage("删除后该记录将从列表中移除，同时删除相册中对应的原图。")
+            .setNegativeButton("取消", null)
+            .setPositiveButton("删除") { _, _ -> deleteRecord(record) }
+            .show()
+    }
+
+    private fun deleteRecord(record: CaptureRecord) {
+        io.execute {
+            var removed = false
+            try {
+                removed = AppDatabase.get(this).captureRecordDao().deleteById(record.id) > 0
+            } catch (e: Exception) {
+                removed = false
+            }
+            if (record.imageUri.isNotBlank()) {
+                try {
+                    contentResolver.delete(Uri.parse(record.imageUri), null, null)
+                } catch (e: Exception) {
+                    // 图片可能已被删除或没有权限，忽略
+                }
+            }
+            runOnUiThread {
+                if (removed) {
+                    records.removeAll { it.id == record.id }
+                    currentDeleteButton = null
+                    render()
+                    toast("已删除")
+                } else {
+                    toast("删除失败")
+                }
+            }
+        }
     }
 
     private fun loadThumbnail(uriString: String): Bitmap? {
@@ -312,23 +363,6 @@ class HistoryActivity : AppCompatActivity() {
         showFilterPopup(subjectFilter, labels, selected) { index ->
             subjectFilterValue = if (index == 0) "" else labels[index]
             subjectFilter.text = if (index == 0) "学科" else labels[index]
-            expanded.clear()
-            render()
-        }
-    }
-
-    private fun pickMethod() {
-        val methods = records.map { it.method }
-            .filter { it.isNotBlank() }
-            .distinct()
-            .ifEmpty { listOf("单题") }
-        val labels = mutableListOf("全部方式")
-        labels.addAll(methods)
-        val selected = if (methodFilterValue.isEmpty()) 0
-        else labels.indexOf(methodFilterValue).coerceAtLeast(0)
-        showFilterPopup(methodFilter, labels, selected) { index ->
-            methodFilterValue = if (index == 0) "" else labels[index]
-            methodFilter.text = if (index == 0) "搜题方式" else labels[index]
             expanded.clear()
             render()
         }
@@ -414,7 +448,7 @@ class HistoryActivity : AppCompatActivity() {
         }
         dialog.findViewById<View>(R.id.actionView).setOnClickListener {
             dialog.dismiss()
-            viewImages()
+            openExportFolder()
         }
         dialog.findViewById<View>(R.id.actionCancel).setOnClickListener { dialog.dismiss() }
         dialog.setOnShowListener {
@@ -426,134 +460,210 @@ class HistoryActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun viewImages() {
-        val list = filteredRecords()
-        if (list.isEmpty()) {
-            toast("暂无可查看的错题")
-            return
+    private data class ExportedFile(
+        val name: String,
+        val uri: Uri,
+        val time: Long,
+        val path: String?
+    )
+
+    private fun openExportFolder() {
+        val files = queryExportedFiles()
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_export_files)
+        dialog.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            attributes = attributes.apply { dimAmount = 0.45f }
+            setGravity(Gravity.BOTTOM)
+            setWindowAnimations(R.style.BottomSheetAnimation)
         }
 
-        val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
-        val root = FrameLayout(this).apply {
-            setBackgroundColor(Color.BLACK)
-            isClickable = true
-        }
-        val image = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.FIT_CENTER
-        }
-        val progress = ProgressBar(this).apply {
-            indeterminateTintList = ColorStateList.valueOf(Color.WHITE)
-            visibility = View.GONE
-        }
-        val counter = TextView(this).apply {
-            setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            gravity = Gravity.CENTER
-            setPadding(0, dp(42), 0, 0)
-        }
-        val close = ImageView(this).apply {
-            setImageResource(R.drawable.ic_close)
-            setColorFilter(Color.WHITE)
-            setPadding(dp(8), dp(8), dp(8), dp(8))
-            contentDescription = "关闭"
-            setOnClickListener { dialog.dismiss() }
-        }
+        val scroll = dialog.findViewById<ScrollView>(R.id.fileScroll)
+        val list = dialog.findViewById<LinearLayout>(R.id.fileList)
+        val rowFmt = SimpleDateFormat("M月d日 HH:mm", Locale.CHINA)
 
-        root.addView(
-            image,
-            FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
-            )
-        )
-        root.addView(
-            progress,
-            FrameLayout.LayoutParams(dp(40), dp(40), Gravity.CENTER)
-        )
-        root.addView(
-            counter,
-            FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.TOP
-            )
-        )
-        root.addView(
-            close,
-            FrameLayout.LayoutParams(dp(44), dp(44), Gravity.TOP or Gravity.END).apply {
-                topMargin = dp(20)
-                rightMargin = dp(8)
+        if (files.isEmpty()) {
+            val empty = TextView(this).apply {
+                text = "还没有导出过文档\n点击底部「导出」生成 Word 文件"
+                setTextColor(Color.parseColor("#FF9CA3AF"))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                gravity = Gravity.CENTER
+                setPadding(dp(16), dp(18), dp(16), dp(18))
             }
-        )
-
-        var index = 0
-        var downX = 0f
-
-        fun showAt(newIndex: Int) {
-            if (newIndex !in list.indices) return
-            index = newIndex
-            counter.text = "${index + 1} / ${list.size}"
-            progress.visibility = View.VISIBLE
-            image.setImageDrawable(null)
-            val uri = list[index].imageUri
-            image.tag = uri
-            io.execute {
-                val bitmap = loadPreview(uri)
-                runOnUiThread {
-                    if (image.tag == uri) {
-                        progress.visibility = View.GONE
-                        if (bitmap != null) image.setImageBitmap(bitmap)
+            list.addView(empty)
+            scroll.layoutParams = scroll.layoutParams.apply { height = dp(92) }
+        } else {
+            files.forEach { file ->
+                val row = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(dp(12), dp(10), dp(12), dp(10))
+                    isClickable = true
+                    setOnClickListener {
+                        dialog.dismiss()
+                        openExportedFile(file)
                     }
                 }
+                row.addView(TextView(this).apply {
+                    text = file.name
+                    setTextColor(Color.parseColor("#FF1F2937"))
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+                    maxLines = 1
+                    ellipsize = TextUtils.TruncateAt.MIDDLE
+                })
+                val sub = if (file.time > 0) {
+                    "Download · " + rowFmt.format(Date(file.time))
+                } else {
+                    "Download"
+                }
+                row.addView(TextView(this).apply {
+                    text = sub
+                    setTextColor(Color.parseColor("#FF9CA3AF"))
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                    setPadding(0, dp(3), 0, 0)
+                })
+                list.addView(row)
+            }
+            val rowHeight = dp(60)
+            scroll.layoutParams = scroll.layoutParams.apply {
+                height = minOf(files.size * rowHeight, dp(340))
             }
         }
 
-        root.setOnTouchListener { _, event ->
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    downX = event.rawX
-                    true
-                }
-                MotionEvent.ACTION_UP -> {
-                    val dx = event.rawX - downX
-                    if (kotlin.math.abs(dx) > dp(60)) {
-                        if (dx < 0) showAt(index + 1) else showAt(index - 1)
-                    }
-                    true
-                }
-                else -> true
-            }
+        dialog.findViewById<View>(R.id.openFolderBtn).setOnClickListener {
+            dialog.dismiss()
+            openDownloadFolder()
         }
-
-        dialog.setContentView(root)
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.BLACK))
+        dialog.findViewById<View>(R.id.cancelBtn).setOnClickListener { dialog.dismiss() }
         dialog.setOnShowListener {
             dialog.window?.setLayout(
                 WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.MATCH_PARENT
+                WindowManager.LayoutParams.WRAP_CONTENT
             )
         }
         dialog.show()
-        showAt(0)
     }
 
-    private fun loadPreview(uriString: String): Bitmap? {
-        if (uriString.isBlank()) return null
-        return try {
-            val uri = Uri.parse(uriString)
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, bounds)
+    private fun queryExportedFiles(): List<ExportedFile> {
+        val result = mutableListOf<ExportedFile>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val projection = arrayOf(
+                MediaStore.Downloads._ID,
+                MediaStore.Downloads.DISPLAY_NAME,
+                MediaStore.Downloads.DATE_ADDED,
+                MediaStore.Downloads.DATE_MODIFIED
+            )
+            val selection = "${MediaStore.Downloads.DISPLAY_NAME} LIKE ?"
+            val args = arrayOf("我的错题_%.docx")
+            try {
+                contentResolver.query(
+                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                    projection,
+                    selection,
+                    args,
+                    "${MediaStore.Downloads.DATE_ADDED} DESC"
+                )?.use { cursor ->
+                    while (cursor.moveToNext()) {
+                        val id = cursor.getLong(0)
+                        val name = cursor.getString(1) ?: continue
+                        val added = cursor.getLong(2)
+                        val modified = cursor.getLong(3)
+                        val seconds = maxOf(added, modified)
+                        result.add(
+                            ExportedFile(
+                                name = name,
+                                uri = ContentUris.withAppendedId(
+                                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                                    id
+                                ),
+                                time = if (seconds > 0) seconds * 1000 else 0L,
+                                path = null
+                            )
+                        )
+                    }
+                }
+            } catch (e: Exception) {
+                // 忽略查询失败
             }
-            var sample = 1
-            while (bounds.outWidth / sample > 2048) sample *= 2
-            val options = BitmapFactory.Options().apply { inSampleSize = sample }
-            contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, options)
+        } else {
+            val dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+            dir?.listFiles { f ->
+                f.isFile && f.name.startsWith("我的错题_") && f.name.endsWith(".docx")
+            }?.sortedByDescending { it.lastModified() }?.forEach { file ->
+                result.add(
+                    ExportedFile(
+                        name = file.name,
+                        uri = Uri.fromFile(file),
+                        time = file.lastModified(),
+                        path = file.absolutePath
+                    )
+                )
             }
-        } catch (e: Exception) {
-            null
         }
+        return result
+    }
+
+    private fun openExportedFile(file: ExportedFile) {
+        if (file.path != null) {
+            toast("文件位置：${file.path}")
+            return
+        }
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(
+                file.uri,
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            )
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            toast("未安装可打开 Word 文档的应用")
+        } catch (e: Exception) {
+            toast("无法打开该文档")
+        }
+    }
+
+    private fun openDownloadFolder() {
+        val candidates = mutableListOf<Intent>()
+        try {
+            val dirUri = DocumentsContract.buildDocumentUri(
+                "com.android.externalstorage.documents",
+                "primary:Download"
+            )
+            candidates.add(
+                Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(dirUri, DocumentsContract.Document.MIME_TYPE_DIR)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            )
+        } catch (e: Exception) {
+            // 忽略
+        }
+        try {
+            candidates.add(
+                Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(
+                        Uri.parse("content://com.android.externalstorage.documents/root/primary"),
+                        DocumentsContract.Document.MIME_TYPE_DIR
+                    )
+                }
+            )
+        } catch (e: Exception) {
+            // 忽略
+        }
+
+        for (intent in candidates) {
+            if (intent.resolveActivity(packageManager) != null) {
+                try {
+                    startActivity(intent)
+                    return
+                } catch (e: Exception) {
+                    // 尝试下一个
+                }
+            }
+        }
+        toast("未找到文件管理应用，请到「文件管理 → 下载」中查看")
     }
 
     private var exporting = false

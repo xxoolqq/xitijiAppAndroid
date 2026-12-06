@@ -19,4 +19,7 @@ public interface CaptureRecordDao {
 
     @Query("DELETE FROM capture_records")
     void deleteAll();
+
+    @Query("DELETE FROM capture_records WHERE id = :id")
+    int deleteById(long id);
 }
