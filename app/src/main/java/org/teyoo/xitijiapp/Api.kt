@@ -14,7 +14,7 @@ import java.util.concurrent.Executors
 /** 后端接口封装，路径与小程序 utils/api.ts 一一对应。 */
 object Api {
     /** 小程序里是 127.0.0.1:7088；模拟器/真机需先执行 adb reverse tcp:7088 tcp:7088。 */
-    const val BASE_URL = "http://localhost:7088"
+    const val BASE_URL = "http://192.168.3.36:7088"
 
     private const val API_CAPTCHA = "/background/createImageCode/sq.do"
     private const val API_LOGIN = "/background/login/sq.do"
