@@ -87,7 +87,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btn_close).setOnClickListener { finish() }
         findViewById<View>(R.id.quick_deep).setOnClickListener { toast(getString(R.string.quick_deep)) }
         findViewById<View>(R.id.quick_fast).setOnClickListener { toast(getString(R.string.quick_fast)) }
-        findViewById<View>(R.id.action_history).setOnClickListener { toast(getString(R.string.action_history)) }
+        findViewById<View>(R.id.action_history).setOnClickListener {
+            startActivity(Intent(this, HistoryActivity::class.java))
+        }
         findViewById<View>(R.id.action_study).setOnClickListener { toast(getString(R.string.action_study)) }
         findViewById<View>(R.id.action_float).setOnClickListener { toast(getString(R.string.action_float_search)) }
         findViewById<View>(R.id.dashed_box).setOnClickListener { takePhoto() }

@@ -16,4 +16,7 @@ public interface CaptureRecordDao {
 
     @Query("SELECT COUNT(*) FROM capture_records")
     int count();
+
+    @Query("DELETE FROM capture_records")
+    void deleteAll();
 }

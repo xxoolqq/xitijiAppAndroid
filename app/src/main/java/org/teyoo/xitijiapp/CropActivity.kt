@@ -201,6 +201,7 @@ class CropActivity : AppCompatActivity() {
                 try {
                     val record = CaptureRecord().apply {
                         subject = chosenSubject
+                        method = "单题"
                         imageUri = saved.uri
                         displayName = saved.name
                         mimeType = "image/jpeg"
