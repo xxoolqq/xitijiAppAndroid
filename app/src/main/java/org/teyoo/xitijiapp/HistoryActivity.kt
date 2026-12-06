@@ -1,13 +1,17 @@
 package org.teyoo.xitijiapp
 
+import android.app.ProgressDialog
+import android.content.ContentValues
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
-import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -26,6 +30,9 @@ import androidx.core.view.updatePadding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.teyoo.xitijiapp.data.AppDatabase
 import org.teyoo.xitijiapp.data.CaptureRecord
+import org.teyoo.xitijiapp.export.DocxExporter
+import java.io.ByteArrayOutputStream
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -107,8 +114,8 @@ class HistoryActivity : AppCompatActivity() {
         timeFilter.setOnClickListener { pickTime() }
         subjectFilter.setOnClickListener { pickSubject() }
         methodFilter.setOnClickListener { pickMethod() }
-        findViewById<View>(R.id.navWrong).setOnClickListener { openExport() }
-        findViewById<View>(R.id.navHistory).setOnClickListener { switchTab("history") }
+        findViewById<View>(R.id.navWrong).setOnClickListener { switchTab("history") }
+        findViewById<View>(R.id.navHistory).setOnClickListener { exportDocx() }
 
         switchTab("history")
         loadRecords()
@@ -384,27 +391,134 @@ class HistoryActivity : AppCompatActivity() {
         }
     }
 
-    private fun openExport() {
-        val intent = Intent(this, HomeActivity::class.java)
-        intent.putExtra("tab", "download")
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-        startActivity(intent)
-        finish()
+    private var exporting = false
+
+    private fun exportDocx() {
+        if (exporting) return
+        val list = filteredRecords()
+        if (list.isEmpty()) {
+            toast("暂无可导出的错题")
+            return
+        }
+        exporting = true
+        val progress = ProgressDialog(this).apply {
+            setMessage("正在导出…")
+            setCancelable(false)
+            show()
+        }
+        io.execute {
+            val result = try {
+                buildAndSaveDocx(list)
+            } catch (e: Exception) {
+                null
+            }
+            runOnUiThread {
+                exporting = false
+                progress.dismiss()
+                if (result != null) {
+                    toast("已导出到 $result")
+                } else {
+                    toast("导出失败")
+                }
+            }
+        }
+    }
+
+    private fun buildAndSaveDocx(list: List<CaptureRecord>): String? {
+        val itemDateFmt = SimpleDateFormat("M月d日", Locale.CHINA)
+        val itemTimeFmt = SimpleDateFormat("HH:mm", Locale.CHINA)
+        val items = list.mapNotNull { record ->
+            val bytes = readImageBytes(record.imageUri) ?: return@mapNotNull null
+            var width = record.width
+            var height = record.height
+            if (width <= 0 || height <= 0) {
+                val bounds = decodeBounds(bytes)
+                width = bounds?.first ?: 0
+                height = bounds?.second ?: 0
+            }
+            if (width <= 0 || height <= 0) return@mapNotNull null
+            DocxExporter.Item(
+                bytes = bytes,
+                width = width,
+                height = height,
+                title = "${record.subject.ifBlank { "其他" }} · ${record.method.ifBlank { "单题" }}",
+                subtitle = "${itemDateFmt.format(Date(record.createdAt))} ${itemTimeFmt.format(Date(record.createdAt))}"
+            )
+        }
+        if (items.isEmpty()) return null
+
+        val name = "我的错题_" +
+            SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) + ".docx"
+        val bytes = ByteArrayOutputStream().use { output ->
+            DocxExporter.write(output, items, "我的错题")
+            output.toByteArray()
+        }
+        return saveDocx(name, bytes)
+    }
+
+    private fun readImageBytes(uriString: String): ByteArray? {
+        if (uriString.isBlank()) return null
+        return try {
+            contentResolver.openInputStream(Uri.parse(uriString))?.use { it.readBytes() }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun decodeBounds(bytes: ByteArray): Pair<Int, Int>? {
+        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+        return if (options.outWidth > 0 && options.outHeight > 0) {
+            options.outWidth to options.outHeight
+        } else {
+            null
+        }
+    }
+
+    private fun saveDocx(name: String, bytes: ByteArray): String? {
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val values = ContentValues().apply {
+                    put(MediaStore.Downloads.DISPLAY_NAME, name)
+                    put(
+                        MediaStore.Downloads.MIME_TYPE,
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    )
+                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                    put(MediaStore.Downloads.IS_PENDING, 1)
+                }
+                val uri = contentResolver.insert(
+                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                    values
+                ) ?: return null
+                contentResolver.openOutputStream(uri)?.use { it.write(bytes) } ?: return null
+                values.clear()
+                values.put(MediaStore.Downloads.IS_PENDING, 0)
+                contentResolver.update(uri, values, null, null)
+                "Download/$name"
+            } else {
+                val dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: filesDir
+                val file = File(dir, name)
+                file.writeBytes(bytes)
+                file.absolutePath
+            }
+        } catch (e: Exception) {
+            null
+        }
     }
 
     private fun switchTab(tab: String) {
         currentTab = tab
         val active = ContextCompat.getColor(this, R.color.ctb_blue)
         val inactive = Color.parseColor("#FF9CA3AF")
-        val history = tab == "history"
 
-        navHistoryIcon.setColorFilter(if (history) active else inactive)
-        navHistoryLabel.setTextColor(if (history) active else inactive)
-        navHistoryLabel.setTypeface(null, if (history) Typeface.BOLD else Typeface.NORMAL)
+        navWrongIcon.setColorFilter(active)
+        navWrongLabel.setTextColor(active)
+        navWrongLabel.setTypeface(null, Typeface.BOLD)
 
-        navWrongIcon.setColorFilter(if (history) inactive else active)
-        navWrongLabel.setTextColor(if (history) inactive else active)
-        navWrongLabel.setTypeface(null, if (history) Typeface.NORMAL else Typeface.BOLD)
+        navHistoryIcon.setColorFilter(inactive)
+        navHistoryLabel.setTextColor(inactive)
+        navHistoryLabel.setTypeface(null, Typeface.NORMAL)
 
         render()
     }

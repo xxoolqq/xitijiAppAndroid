@@ -173,16 +173,17 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_wrong_book"
-                android:tint="#FF9CA3AF" />
+                android:tint="#FF2F6FED" />
 
             <TextView
                 android:id="@+id/navWrongLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="导出"
-                android:textColor="#FF9CA3AF"
-                android:textSize="11sp" />
+                android:text="我的错题"
+                android:textColor="#FF2F6FED"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
@@ -199,18 +200,17 @@
                 android:id="@+id/navHistoryIcon"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:src="@drawable/ic_history_clock"
-                android:tint="#FF2F6FED" />
+                android:src="@drawable/ic_export"
+                android:tint="#FF9CA3AF" />
 
             <TextView
                 android:id="@+id/navHistoryLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="我的错题"
-                android:textColor="#FF2F6FED"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:text="导出"
+                android:textColor="#FF9CA3AF"
+                android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
