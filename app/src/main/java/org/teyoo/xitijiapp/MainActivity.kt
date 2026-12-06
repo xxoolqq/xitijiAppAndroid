@@ -62,6 +62,18 @@ class MainActivity : AppCompatActivity() {
         }
         ViewCompat.requestApplyInsets(bottomBar)
 
+        // 标题固定在状态栏下方 20dp 处
+        val topBar = findViewById<View>(R.id.top_bar)
+        ViewCompat.setOnApplyWindowInsetsListener(topBar) { v, insets ->
+            val statusTop = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+            val target = statusTop + (20 * resources.displayMetrics.density).toInt()
+            if (v.paddingTop != target) {
+                v.setPadding(v.paddingLeft, target, v.paddingRight, v.paddingBottom)
+            }
+            insets
+        }
+        ViewCompat.requestApplyInsets(topBar)
+
         previewView = findViewById(R.id.camera_preview)
         cameraExecutor = Executors.newSingleThreadExecutor()
 
@@ -73,10 +85,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<View>(R.id.btn_close).setOnClickListener { finish() }
-        findViewById<View>(R.id.btn_scan).setOnClickListener { toast(getString(R.string.cd_scan)) }
-        findViewById<View>(R.id.btn_collapse).setOnClickListener { toast(getString(R.string.cd_collapse)) }
-        findViewById<View>(R.id.btn_more_settings).setOnClickListener { toast(getString(R.string.home_more_settings)) }
-        findViewById<View>(R.id.btn_float_search).setOnClickListener { toast(getString(R.string.action_float_search)) }
         findViewById<View>(R.id.quick_deep).setOnClickListener { toast(getString(R.string.quick_deep)) }
         findViewById<View>(R.id.quick_fast).setOnClickListener { toast(getString(R.string.quick_fast)) }
         findViewById<View>(R.id.action_history).setOnClickListener { toast(getString(R.string.action_history)) }
