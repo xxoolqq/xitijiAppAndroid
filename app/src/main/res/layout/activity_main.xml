@@ -157,8 +157,7 @@
             android:layout_height="250dp"
             android:orientation="vertical"
             android:gravity="center"
-            android:background="@drawable/bg_dashed_box"
-            android:layerType="software">
+            android:background="@drawable/bg_capture_frame">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -173,11 +172,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:letterSpacing="0.03"
-                android:text="@string/box_hint"
+                android:text="@string/box_center_hint"
                 android:textColor="@color/white"
                 android:textSize="18sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
+                android:textStyle="bold" />
         </LinearLayout>
 
         <!-- Quick entries: AI 深度解题 (新) · 极速拍题 -->

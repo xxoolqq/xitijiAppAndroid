@@ -12,6 +12,7 @@
     <string name="home_more_settings">更多设置</string>
 
     <string name="box_hint">拍题秒解 又快又准</string>
+    <string name="box_center_hint">错题放中央，用“+”对准</string>
 
     <string name="quick_deep">深度解题</string>
     <string name="quick_fast">极速拍题</string>
