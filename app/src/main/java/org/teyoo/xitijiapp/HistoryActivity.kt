@@ -1,7 +1,9 @@
 package org.teyoo.xitijiapp
 
+import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.ContentValues
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -13,12 +15,17 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -115,7 +122,7 @@ class HistoryActivity : AppCompatActivity() {
         subjectFilter.setOnClickListener { pickSubject() }
         methodFilter.setOnClickListener { pickMethod() }
         findViewById<View>(R.id.navWrong).setOnClickListener { switchTab("history") }
-        findViewById<View>(R.id.navHistory).setOnClickListener { exportDocx() }
+        findViewById<View>(R.id.navHistory).setOnClickListener { showExportMenu() }
 
         switchTab("history")
         loadRecords()
@@ -388,6 +395,164 @@ class HistoryActivity : AppCompatActivity() {
                 render()
                 toast("已清空")
             }
+        }
+    }
+
+    private fun showExportMenu() {
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_export_menu)
+        dialog.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            attributes = attributes.apply { dimAmount = 0.45f }
+            setGravity(Gravity.BOTTOM)
+            setWindowAnimations(R.style.BottomSheetAnimation)
+        }
+        dialog.findViewById<View>(R.id.actionExport).setOnClickListener {
+            dialog.dismiss()
+            exportDocx()
+        }
+        dialog.findViewById<View>(R.id.actionView).setOnClickListener {
+            dialog.dismiss()
+            viewImages()
+        }
+        dialog.findViewById<View>(R.id.actionCancel).setOnClickListener { dialog.dismiss() }
+        dialog.setOnShowListener {
+            dialog.window?.setLayout(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.WRAP_CONTENT
+            )
+        }
+        dialog.show()
+    }
+
+    private fun viewImages() {
+        val list = filteredRecords()
+        if (list.isEmpty()) {
+            toast("暂无可查看的错题")
+            return
+        }
+
+        val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val root = FrameLayout(this).apply {
+            setBackgroundColor(Color.BLACK)
+            isClickable = true
+        }
+        val image = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
+        val progress = ProgressBar(this).apply {
+            indeterminateTintList = ColorStateList.valueOf(Color.WHITE)
+            visibility = View.GONE
+        }
+        val counter = TextView(this).apply {
+            setTextColor(Color.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(42), 0, 0)
+        }
+        val close = ImageView(this).apply {
+            setImageResource(R.drawable.ic_close)
+            setColorFilter(Color.WHITE)
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            contentDescription = "关闭"
+            setOnClickListener { dialog.dismiss() }
+        }
+
+        root.addView(
+            image,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+        root.addView(
+            progress,
+            FrameLayout.LayoutParams(dp(40), dp(40), Gravity.CENTER)
+        )
+        root.addView(
+            counter,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP
+            )
+        )
+        root.addView(
+            close,
+            FrameLayout.LayoutParams(dp(44), dp(44), Gravity.TOP or Gravity.END).apply {
+                topMargin = dp(20)
+                rightMargin = dp(8)
+            }
+        )
+
+        var index = 0
+        var downX = 0f
+
+        fun showAt(newIndex: Int) {
+            if (newIndex !in list.indices) return
+            index = newIndex
+            counter.text = "${index + 1} / ${list.size}"
+            progress.visibility = View.VISIBLE
+            image.setImageDrawable(null)
+            val uri = list[index].imageUri
+            image.tag = uri
+            io.execute {
+                val bitmap = loadPreview(uri)
+                runOnUiThread {
+                    if (image.tag == uri) {
+                        progress.visibility = View.GONE
+                        if (bitmap != null) image.setImageBitmap(bitmap)
+                    }
+                }
+            }
+        }
+
+        root.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = event.rawX
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    val dx = event.rawX - downX
+                    if (kotlin.math.abs(dx) > dp(60)) {
+                        if (dx < 0) showAt(index + 1) else showAt(index - 1)
+                    }
+                    true
+                }
+                else -> true
+            }
+        }
+
+        dialog.setContentView(root)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.BLACK))
+        dialog.setOnShowListener {
+            dialog.window?.setLayout(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.MATCH_PARENT
+            )
+        }
+        dialog.show()
+        showAt(0)
+    }
+
+    private fun loadPreview(uriString: String): Bitmap? {
+        if (uriString.isBlank()) return null
+        return try {
+            val uri = Uri.parse(uriString)
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            contentResolver.openInputStream(uri)?.use {
+                BitmapFactory.decodeStream(it, null, bounds)
+            }
+            var sample = 1
+            while (bounds.outWidth / sample > 2048) sample *= 2
+            val options = BitmapFactory.Options().apply { inSampleSize = sample }
+            contentResolver.openInputStream(uri)?.use {
+                BitmapFactory.decodeStream(it, null, options)
+            }
+        } catch (e: Exception) {
+            null
         }
     }
 
