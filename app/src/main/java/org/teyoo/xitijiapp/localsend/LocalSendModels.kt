@@ -96,4 +96,35 @@ data class LsPrepared(
     val tokens: Map<String, String>
 )
 
+/** 一条接收记录。 */
+data class LsReceivedFile(
+    val name: String,
+    val uri: String,
+    val size: Long,
+    val sender: String,
+    val time: Long
+) {
+    fun toJson(): JSONObject = JSONObject().apply {
+        put("name", name)
+        put("uri", uri)
+        put("size", size)
+        put("sender", sender)
+        put("time", time)
+    }
+
+    companion object {
+        fun fromJson(obj: JSONObject): LsReceivedFile? {
+            val name = obj.optString("name", "")
+            if (name.isBlank()) return null
+            return LsReceivedFile(
+                name = name,
+                uri = obj.optString("uri", ""),
+                size = obj.optLong("size", 0L),
+                sender = obj.optString("sender", ""),
+                time = obj.optLong("time", 0L)
+            )
+        }
+    }
+}
+
 class LsHttpException(val code: Int, message: String) : Exception(message)

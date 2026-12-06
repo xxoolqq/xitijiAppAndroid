@@ -17,6 +17,7 @@
         android:paddingBottom="4dp">
 
         <TextView
+            android:id="@+id/lsTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -35,242 +36,424 @@
             android:tint="@color/ls_text" />
     </LinearLayout>
 
-    <ScrollView
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:overScrollMode="never"
-        android:scrollbars="none">
+        android:layout_weight="1">
 
-        <LinearLayout
+        <ScrollView
+            android:id="@+id/sendPage"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="24dp">
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="24dp">
 
                 <LinearLayout
-                    android:id="@+id/tileFile"
-                    style="@style/Ls.Tile">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-                    <ImageView
-                        style="@style/Ls.TileIcon"
-                        android:src="@drawable/ic_ls_file" />
+                    <LinearLayout
+                        android:id="@+id/tileFile"
+                        style="@style/Ls.Tile">
 
-                    <TextView
-                        style="@style/Ls.TileLabel"
-                        android:text="文件" />
+                        <ImageView
+                            style="@style/Ls.TileIcon"
+                            android:src="@drawable/ic_ls_file" />
+
+                        <TextView
+                            style="@style/Ls.TileLabel"
+                            android:text="文件" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tileMedia"
+                        style="@style/Ls.Tile">
+
+                        <ImageView
+                            style="@style/Ls.TileIcon"
+                            android:src="@drawable/ic_ls_media" />
+
+                        <TextView
+                            style="@style/Ls.TileLabel"
+                            android:text="媒体" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tileClipboard"
+                        style="@style/Ls.Tile">
+
+                        <ImageView
+                            style="@style/Ls.TileIcon"
+                            android:src="@drawable/ic_ls_clipboard" />
+
+                        <TextView
+                            style="@style/Ls.TileLabel"
+                            android:text="剪贴板" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/tileMedia"
-                    style="@style/Ls.Tile">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
 
-                    <ImageView
-                        style="@style/Ls.TileIcon"
-                        android:src="@drawable/ic_ls_media" />
+                    <LinearLayout
+                        android:id="@+id/tileText"
+                        style="@style/Ls.Tile">
 
-                    <TextView
-                        style="@style/Ls.TileLabel"
-                        android:text="媒体" />
+                        <ImageView
+                            style="@style/Ls.TileIcon"
+                            android:src="@drawable/ic_ls_text" />
+
+                        <TextView
+                            style="@style/Ls.TileLabel"
+                            android:text="文本" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tileFolder"
+                        style="@style/Ls.Tile">
+
+                        <ImageView
+                            style="@style/Ls.TileIcon"
+                            android:src="@drawable/ic_ls_folder" />
+
+                        <TextView
+                            style="@style/Ls.TileLabel"
+                            android:text="文件夹" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tileApp"
+                        style="@style/Ls.Tile">
+
+                        <ImageView
+                            style="@style/Ls.TileIcon"
+                            android:src="@drawable/ic_ls_apps" />
+
+                        <TextView
+                            style="@style/Ls.TileLabel"
+                            android:text="应用" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/tileClipboard"
-                    style="@style/Ls.Tile">
-
-                    <ImageView
-                        style="@style/Ls.TileIcon"
-                        android:src="@drawable/ic_ls_clipboard" />
-
-                    <TextView
-                        style="@style/Ls.TileLabel"
-                        android:text="剪贴板" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:id="@+id/tileText"
-                    style="@style/Ls.Tile">
-
-                    <ImageView
-                        style="@style/Ls.TileIcon"
-                        android:src="@drawable/ic_ls_text" />
+                    android:id="@+id/queueBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_ls_queue"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingTop="11dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="11dp"
+                    android:visibility="gone">
 
                     <TextView
-                        style="@style/Ls.TileLabel"
-                        android:text="文本" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/tileFolder"
-                    style="@style/Ls.Tile">
-
-                    <ImageView
-                        style="@style/Ls.TileIcon"
-                        android:src="@drawable/ic_ls_folder" />
+                        android:id="@+id/queueText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="#FF7A5A2E"
+                        android:textSize="14sp" />
 
                     <TextView
-                        style="@style/Ls.TileLabel"
-                        android:text="文件夹" />
+                        android:id="@+id/queueClear"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="4dp"
+                        android:text="清空"
+                        android:textColor="#FF9A6A2C"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/tileApp"
-                    style="@style/Ls.Tile">
-
-                    <ImageView
-                        style="@style/Ls.TileIcon"
-                        android:src="@drawable/ic_ls_apps" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
-                        style="@style/Ls.TileLabel"
-                        android:text="应用" />
-                </LinearLayout>
-            </LinearLayout>
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="附近的设备"
+                        android:textColor="@color/ls_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
 
-            <LinearLayout
-                android:id="@+id/queueBar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_ls_queue"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="14dp"
-                android:paddingTop="11dp"
-                android:paddingEnd="14dp"
-                android:paddingBottom="11dp"
-                android:visibility="gone">
+                    <ImageView
+                        android:id="@+id/btnRefresh"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:contentDescription="刷新"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_rotate"
+                        android:tint="#FF4A4238" />
+
+                    <ImageView
+                        android:id="@+id/btnScan"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:contentDescription="扫描"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_ls_radar"
+                        android:tint="#FF4A4238" />
+
+                    <ImageView
+                        android:id="@+id/btnFavorite"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:contentDescription="收藏"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_ls_heart"
+                        android:tint="#FF4A4238" />
+
+                    <ImageView
+                        android:id="@+id/btnSettings"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:contentDescription="设置"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_ls_gear"
+                        android:tint="#FF4A4238" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/deviceList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
 
                 <TextView
-                    android:id="@+id/queueText"
-                    android:layout_width="0dp"
+                    android:id="@+id/discoveryStatus"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textColor="#FF7A5A2E"
-                    android:textSize="14sp" />
+                    android:gravity="center"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="12dp"
+                    android:text="正在搜索附近设备…"
+                    android:textColor="@color/ls_text2"
+                    android:textSize="13sp" />
 
                 <TextView
-                    android:id="@+id/queueClear"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/troubleshootBtn"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="4dp"
-                    android:text="清空"
-                    android:textColor="#FF9A6A2C"
+                    android:gravity="center"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:text="故障排除"
+                    android:textColor="#FF8A5A2B"
                     android:textSize="14sp"
                     android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="附近的设备"
-                    android:textColor="@color/ls_text"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:id="@+id/btnRefresh"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:contentDescription="刷新"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_rotate"
-                    android:tint="#FF4A4238" />
-
-                <ImageView
-                    android:id="@+id/btnScan"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:contentDescription="扫描"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_ls_radar"
-                    android:tint="#FF4A4238" />
-
-                <ImageView
-                    android:id="@+id/btnFavorite"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:contentDescription="收藏"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_ls_heart"
-                    android:tint="#FF4A4238" />
-
-                <ImageView
-                    android:id="@+id/btnSettings"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:contentDescription="设置"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_ls_gear"
-                    android:tint="#FF4A4238" />
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="你也可以通过移动设备中的“分享”功能更简单地发送文件。"
+                    android:textColor="@color/ls_text2"
+                    android:textSize="13sp" />
             </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:id="@+id/receivePage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:visibility="gone">
 
             <LinearLayout
-                android:id="@+id/deviceList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="vertical" />
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="24dp">
 
-            <TextView
-                android:id="@+id/discoveryStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:paddingTop="18dp"
-                android:paddingBottom="12dp"
-                android:text="正在搜索附近设备…"
-                android:textColor="@color/ls_text2"
-                android:textSize="13sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_ls_device"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-            <TextView
-                android:id="@+id/troubleshootBtn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:paddingTop="14dp"
-                android:paddingBottom="14dp"
-                android:text="故障排除"
-                android:textColor="#FF8A5A2B"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:lineSpacingExtra="4dp"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp"
-                android:text="你也可以通过移动设备中的“分享”功能更简单地发送文件。"
-                android:textColor="@color/ls_text2"
-                android:textSize="13sp" />
-        </LinearLayout>
-    </ScrollView>
+                        <TextView
+                            android:id="@+id/receiveDot"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="●"
+                            android:textColor="#FF3FA34D"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/receiveStatus"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:text="接收服务已开启"
+                            android:textColor="@color/ls_text"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/receiveSwitch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/receiveAlias"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textColor="@color/ls_text2"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/receiveInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/ls_text2"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/announceBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:text="重新广播到局域网"
+                        android:textColor="@color/ls_accent"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="自动接收"
+                            android:textColor="@color/ls_text"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="无需确认，文件直接保存到 Download/LocalSend"
+                            android:textColor="@color/ls_text2"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/autoAcceptSwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="最近接收"
+                        android:textColor="@color/ls_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/clearReceived"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="4dp"
+                        android:text="清空"
+                        android:textColor="@color/ls_accent"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/receivedList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/receivedEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="26dp"
+                    android:paddingBottom="26dp"
+                    android:text="暂无接收记录"
+                    android:textColor="@color/ls_text2"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="让电脑或手机打开 LocalSend，在设备列表中选择本机名称即可发送文件。接收期间请保持本页面打开。"
+                    android:textColor="@color/ls_text2"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/lsBottomNav"
@@ -285,12 +468,30 @@
             android:id="@+id/navReceive"
             style="@style/Ls.NavItem">
 
+            <FrameLayout
+                android:id="@+id/navReceivePill"
+                android:layout_width="62dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_ls_pill"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_ls_receive"
+                    android:tint="#FF4A4238" />
+            </FrameLayout>
+
             <ImageView
-                style="@style/Ls.NavIcon"
+                android:id="@+id/navReceiveIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:src="@drawable/ic_ls_receive"
                 android:tint="#FF4A4238" />
 
             <TextView
+                android:id="@+id/navReceiveLabel"
                 style="@style/Ls.NavLabel"
                 android:text="接收" />
         </LinearLayout>
@@ -300,6 +501,7 @@
             style="@style/Ls.NavItem">
 
             <FrameLayout
+                android:id="@+id/navSendPill"
                 android:layout_width="62dp"
                 android:layout_height="32dp"
                 android:background="@drawable/bg_ls_pill">
@@ -312,7 +514,15 @@
                     android:src="@drawable/ic_ls_send" />
             </FrameLayout>
 
+            <ImageView
+                android:id="@+id/navSendIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_ls_send"
+                android:visibility="gone" />
+
             <TextView
+                android:id="@+id/navSendLabel"
                 style="@style/Ls.NavLabel"
                 android:layout_marginTop="4dp"
                 android:text="发送"
@@ -324,12 +534,30 @@
             android:id="@+id/navSettings"
             style="@style/Ls.NavItem">
 
+            <FrameLayout
+                android:id="@+id/navSettingsPill"
+                android:layout_width="62dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_ls_pill"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_ls_gear"
+                    android:tint="#FF4A4238" />
+            </FrameLayout>
+
             <ImageView
-                style="@style/Ls.NavIcon"
+                android:id="@+id/navSettingsIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:src="@drawable/ic_ls_gear"
                 android:tint="#FF4A4238" />
 
             <TextView
+                android:id="@+id/navSettingsLabel"
                 style="@style/Ls.NavLabel"
                 android:text="设置" />
         </LinearLayout>

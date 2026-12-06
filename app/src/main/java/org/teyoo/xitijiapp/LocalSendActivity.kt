@@ -4,6 +4,8 @@ import android.app.ProgressDialog
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -21,19 +23,25 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.documentfile.provider.DocumentFile
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import org.teyoo.xitijiapp.localsend.LocalSendAnnouncer
 import org.teyoo.xitijiapp.localsend.LocalSendClient
 import org.teyoo.xitijiapp.localsend.LocalSendDiscovery
 import org.teyoo.xitijiapp.localsend.LocalSendPrefs
+import org.teyoo.xitijiapp.localsend.LocalSendServer
 import org.teyoo.xitijiapp.localsend.LocalSendTls
 import org.teyoo.xitijiapp.localsend.LsDevice
 import org.teyoo.xitijiapp.localsend.LsHttpException
+import org.teyoo.xitijiapp.localsend.LsIncomingFile
+import org.teyoo.xitijiapp.localsend.LsIncomingSession
 import org.teyoo.xitijiapp.localsend.LsPrepared
+import org.teyoo.xitijiapp.localsend.LsReceivedFile
 import org.teyoo.xitijiapp.localsend.LsSendItem
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -44,8 +52,8 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
-/** LocalSend：向同一局域网内的电脑发送文件、文本等。 */
-class LocalSendActivity : AppCompatActivity() {
+/** LocalSend：向同一局域网内的电脑发送文件、文本等，也可以接收文件。 */
+class LocalSendActivity : AppCompatActivity(), LocalSendServer.Listener {
 
     private lateinit var deviceList: LinearLayout
     private lateinit var discoveryStatus: TextView
@@ -62,6 +70,35 @@ class LocalSendActivity : AppCompatActivity() {
     private val tempFiles = mutableListOf<File>()
 
     private var sending = false
+
+    private lateinit var lsTitle: TextView
+    private lateinit var sendPage: View
+    private lateinit var receivePage: View
+    private lateinit var navSendPill: View
+    private lateinit var navSendIcon: ImageView
+    private lateinit var navSendLabel: TextView
+    private lateinit var navReceivePill: View
+    private lateinit var navReceiveIcon: ImageView
+    private lateinit var navReceiveLabel: TextView
+    private lateinit var navSettingsPill: View
+    private lateinit var navSettingsIcon: ImageView
+    private lateinit var navSettingsLabel: TextView
+    private lateinit var receiveSwitch: SwitchCompat
+    private lateinit var autoAcceptSwitch: SwitchCompat
+    private lateinit var receiveStatus: TextView
+    private lateinit var receiveDot: TextView
+    private lateinit var receiveAlias: TextView
+    private lateinit var receiveInfo: TextView
+    private lateinit var announceBtn: TextView
+    private lateinit var receivedList: LinearLayout
+    private lateinit var receivedEmpty: TextView
+
+    private var server: LocalSendServer? = null
+    private var announcer: LocalSendAnnouncer? = null
+    private var receiveProgress: ProgressDialog? = null
+    private val receiveBytes = HashMap<String, Long>()
+    private val received = mutableListOf<LsReceivedFile>()
+    private var suppressReceiveToggle = false
 
     private val pickFiles = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         addUris(uris)
@@ -110,6 +147,28 @@ class LocalSendActivity : AppCompatActivity() {
         queueBar = findViewById(R.id.queueBar)
         queueText = findViewById(R.id.queueText)
 
+        lsTitle = findViewById(R.id.lsTitle)
+        sendPage = findViewById(R.id.sendPage)
+        receivePage = findViewById(R.id.receivePage)
+        navSendPill = findViewById(R.id.navSendPill)
+        navSendIcon = findViewById(R.id.navSendIcon)
+        navSendLabel = findViewById(R.id.navSendLabel)
+        navReceivePill = findViewById(R.id.navReceivePill)
+        navReceiveIcon = findViewById(R.id.navReceiveIcon)
+        navReceiveLabel = findViewById(R.id.navReceiveLabel)
+        navSettingsPill = findViewById(R.id.navSettingsPill)
+        navSettingsIcon = findViewById(R.id.navSettingsIcon)
+        navSettingsLabel = findViewById(R.id.navSettingsLabel)
+        receiveSwitch = findViewById(R.id.receiveSwitch)
+        autoAcceptSwitch = findViewById(R.id.autoAcceptSwitch)
+        receiveStatus = findViewById(R.id.receiveStatus)
+        receiveDot = findViewById(R.id.receiveDot)
+        receiveAlias = findViewById(R.id.receiveAlias)
+        receiveInfo = findViewById(R.id.receiveInfo)
+        announceBtn = findViewById(R.id.announceBtn)
+        receivedList = findViewById(R.id.receivedList)
+        receivedEmpty = findViewById(R.id.receivedEmpty)
+
         client = LocalSendClient(this)
         self = buildSelf()
 
@@ -131,19 +190,27 @@ class LocalSendActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnScan).setOnClickListener { startDiscovery() }
         findViewById<View>(R.id.btnFavorite).setOnClickListener { toast("收藏功能即将上线") }
         findViewById<View>(R.id.btnSettings).setOnClickListener { showSettings() }
-        findViewById<View>(R.id.navReceive).setOnClickListener { toast("接收功能暂未开放") }
-        findViewById<View>(R.id.navSend).setOnClickListener { showSendTip() }
+        findViewById<View>(R.id.navReceive).setOnClickListener { selectTab("receive") }
+        findViewById<View>(R.id.navSend).setOnClickListener { selectTab("send") }
         findViewById<View>(R.id.navSettings).setOnClickListener { showSettings() }
         findViewById<View>(R.id.troubleshootBtn).setOnClickListener { showTroubleshoot() }
 
+        setupReceive()
         LocalSendPrefs.devices(this).forEach { addDevice(it, save = false) }
         renderQueue()
+        selectTab("send")
         startDiscovery()
     }
 
     override fun onDestroy() {
         super.onDestroy()
         discovery?.stop()
+        announcer?.stop()
+        announcer = null
+        server?.stop()
+        server = null
+        receiveProgress?.dismiss()
+        receiveProgress = null
         io.shutdownNow()
         tempFiles.forEach { runCatching { it.delete() } }
     }
@@ -154,7 +221,7 @@ class LocalSendActivity : AppCompatActivity() {
         deviceModel = Build.MODEL ?: "Android",
         deviceType = "mobile",
         fingerprint = LocalSendTls.fingerprint(this),
-        port = 53317,
+        port = LocalSendServer.PORT,
         protocol = "https",
         download = false,
         host = ""
@@ -239,6 +306,282 @@ class LocalSendActivity : AppCompatActivity() {
         queueBar.visibility = View.VISIBLE
         val total = items.sumOf { it.size }
         queueText.text = "已选择 ${items.size} 项 · ${formatSize(total)}"
+    }
+
+    // ---------------- 接收 ----------------
+
+    private fun setupReceive() {
+        receiveSwitch.isChecked = LocalSendPrefs.receiveEnabled(this)
+        autoAcceptSwitch.isChecked = LocalSendPrefs.autoAccept(this)
+        receiveSwitch.setOnCheckedChangeListener { _, checked ->
+            if (suppressReceiveToggle) return@setOnCheckedChangeListener
+            LocalSendPrefs.setReceiveEnabled(this, checked)
+            if (checked) startReceiving() else stopReceiving()
+            updateReceiveUi()
+        }
+        autoAcceptSwitch.setOnCheckedChangeListener { _, checked ->
+            LocalSendPrefs.setAutoAccept(this, checked)
+        }
+        announceBtn.setOnClickListener {
+            if (server == null) {
+                toast("请先开启接收服务")
+                return@setOnClickListener
+            }
+            announcer?.announceNow()
+            toast("已向局域网广播本机")
+        }
+        findViewById<View>(R.id.clearReceived).setOnClickListener { confirmClearReceived() }
+        loadReceived()
+        if (LocalSendPrefs.receiveEnabled(this)) startReceiving() else updateReceiveUi()
+    }
+
+    private fun startReceiving() {
+        if (server == null) {
+            server = LocalSendServer(this, { self }, this)
+            if (server?.start() != true) {
+                server = null
+                toast("接收服务启动失败，端口 53317 可能被占用")
+                updateReceiveUi()
+                return
+            }
+        }
+        if (announcer == null) {
+            announcer = LocalSendAnnouncer { self }.also { it.start() }
+        }
+        updateReceiveUi()
+    }
+
+    private fun stopReceiving() {
+        announcer?.stop()
+        announcer = null
+        server?.stop()
+        server = null
+        receiveProgress?.dismiss()
+        receiveProgress = null
+        receiveBytes.clear()
+        updateReceiveUi()
+    }
+
+    private fun updateReceiveUi() {
+        if (!::receiveStatus.isInitialized) return
+        val on = server != null
+        if (receiveSwitch.isChecked != on) {
+            suppressReceiveToggle = true
+            receiveSwitch.isChecked = on
+            suppressReceiveToggle = false
+        }
+        receiveStatus.text = if (on) "接收服务已开启" else "接收服务已关闭"
+        receiveDot.setTextColor(if (on) Color.parseColor("#FF3FA34D") else Color.parseColor("#FFB4ADA4"))
+        receiveAlias.text = "本机：${self.alias} · ${Build.MODEL}"
+        val ip = localIp() ?: "未连接 Wi-Fi"
+        receiveInfo.text = if (on) {
+            "地址：$ip:${LocalSendServer.PORT} · HTTPS"
+        } else {
+            "开启后，同一 Wi-Fi 下的电脑或手机可以向本机发送文件"
+        }
+        announceBtn.visibility = if (on) View.VISIBLE else View.GONE
+    }
+
+    private fun selectTab(tab: String) {
+        if (!::sendPage.isInitialized) return
+        val send = tab == "send"
+        sendPage.visibility = if (send) View.VISIBLE else View.GONE
+        receivePage.visibility = if (send) View.GONE else View.VISIBLE
+        lsTitle.text = if (send) "选择" else "接收"
+
+        val active = getColor(R.color.ls_text)
+        val inactive = Color.parseColor("#FF8B8278")
+
+        navSendPill.visibility = if (send) View.VISIBLE else View.GONE
+        navSendIcon.visibility = if (send) View.GONE else View.VISIBLE
+        navReceivePill.visibility = if (send) View.GONE else View.VISIBLE
+        navReceiveIcon.visibility = if (send) View.VISIBLE else View.GONE
+        navSettingsPill.visibility = View.GONE
+        navSettingsIcon.visibility = View.VISIBLE
+
+        navSendLabel.setTextColor(if (send) active else inactive)
+        navSendLabel.setTypeface(null, if (send) Typeface.BOLD else Typeface.NORMAL)
+        navReceiveLabel.setTextColor(if (send) inactive else active)
+        navReceiveLabel.setTypeface(null, if (send) Typeface.NORMAL else Typeface.BOLD)
+        navSettingsLabel.setTextColor(inactive)
+        navSettingsLabel.setTypeface(null, Typeface.NORMAL)
+        navSendIcon.setColorFilter(inactive)
+        navReceiveIcon.setColorFilter(inactive)
+
+        if (!send) updateReceiveUi()
+    }
+
+    private fun loadReceived() {
+        received.clear()
+        received.addAll(LocalSendPrefs.received(this))
+        renderReceived()
+    }
+
+    private fun renderReceived() {
+        if (!::receivedList.isInitialized) return
+        receivedList.removeAllViews()
+        receivedEmpty.visibility = if (received.isEmpty()) View.VISIBLE else View.GONE
+        received.take(50).forEach { entry ->
+            val item = LayoutInflater.from(this)
+                .inflate(R.layout.item_localsend_received, receivedList, false)
+            item.findViewById<TextView>(R.id.receivedName).text = entry.name
+            item.findViewById<TextView>(R.id.receivedMeta).text =
+                "${entry.sender.ifBlank { "未知设备" }} · ${receivedTime(entry.time)} · ${formatSize(entry.size)}"
+            item.findViewById<ImageView>(R.id.receivedIcon)
+                .setImageResource(receivedIcon(entry.name))
+            item.setOnClickListener { openReceived(entry) }
+            receivedList.addView(item)
+        }
+    }
+
+    private fun confirmClearReceived() {
+        if (received.isEmpty()) {
+            toast("暂无接收记录")
+            return
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle("清空接收记录")
+            .setMessage("只清除记录，已接收的文件不会被删除。")
+            .setNegativeButton("取消", null)
+            .setPositiveButton("清空") { _, _ ->
+                LocalSendPrefs.clearReceived(this)
+                loadReceived()
+                toast("已清空")
+            }
+            .show()
+    }
+
+    private fun openReceived(entry: LsReceivedFile) {
+        if (!entry.uri.startsWith("content://")) {
+            toast("文件位置：${entry.uri}")
+            return
+        }
+        try {
+            val uri = Uri.parse(entry.uri)
+            val mime = contentResolver.getType(uri) ?: "*/*"
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, mime)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(intent)
+        } catch (e: Exception) {
+            toast("无法打开该文件")
+        }
+    }
+
+    private fun receivedIcon(name: String): Int {
+        val lower = name.lowercase(Locale.US)
+        return if (lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") ||
+            lower.endsWith(".gif") || lower.endsWith(".webp") || lower.endsWith(".mp4") ||
+            lower.endsWith(".mov") || lower.endsWith(".mp3") || lower.endsWith(".wav")
+        ) {
+            R.drawable.ic_ls_media
+        } else {
+            R.drawable.ic_ls_file
+        }
+    }
+
+    private fun receivedTime(time: Long): String {
+        if (time <= 0) return ""
+        return java.text.SimpleDateFormat("M月d日 HH:mm", Locale.CHINA)
+            .format(java.util.Date(time))
+    }
+
+    override fun onSessionRequested(session: LsIncomingSession) {
+        runOnUiThread {
+            if (isFinishing || isDestroyed) {
+                server?.decline(session.sessionId)
+                return@runOnUiThread
+            }
+            session.lastActivity = System.currentTimeMillis()
+            if (autoAcceptSwitch.isChecked) {
+                acceptSession(session)
+            } else {
+                showReceiveDialog(session)
+            }
+        }
+    }
+
+    private fun showReceiveDialog(session: LsIncomingSession) {
+        val names = session.files.take(5).joinToString("\n") { "· ${it.name}" } +
+            if (session.files.size > 5) "\n… 另有 ${session.files.size - 5} 个文件" else ""
+        val total = session.files.sumOf { it.size }
+        MaterialAlertDialogBuilder(this)
+            .setTitle("来自 ${session.sender.alias} 的文件")
+            .setMessage("$names\n\n共 ${session.files.size} 项，约 ${formatSize(total)}")
+            .setCancelable(false)
+            .setNegativeButton("拒绝") { _, _ ->
+                server?.decline(session.sessionId)
+                toast("已拒绝")
+            }
+            .setPositiveButton("接受") { _, _ -> acceptSession(session) }
+            .show()
+    }
+
+    private fun acceptSession(session: LsIncomingSession) {
+        receiveBytes.clear()
+        showReceiveProgress(session)
+        server?.accept(session.sessionId, session.files.map { it.id })
+    }
+
+    private fun showReceiveProgress(session: LsIncomingSession) {
+        receiveProgress?.dismiss()
+        receiveProgress = ProgressDialog(this).apply {
+            setCancelable(false)
+            setProgressStyle(ProgressDialog.STYLE_HORIZONTAL)
+            max = 100
+            progress = 0
+            setMessage("正在接收来自 ${session.sender.alias} 的文件…")
+            show()
+        }
+    }
+
+    override fun onUploadProgress(session: LsIncomingSession, file: LsIncomingFile, receivedBytes: Long) {
+        runOnUiThread {
+            receiveBytes[file.id] = receivedBytes
+            val total = session.files.sumOf { it.size }
+            val done = session.files.sumOf { receiveBytes[it.id] ?: 0L }
+            receiveProgress?.let { dialog ->
+                dialog.progress = if (total > 0) ((done * 100) / total).toInt() else 0
+                dialog.setMessage("正在接收 ${file.name}")
+            }
+        }
+    }
+
+    override fun onFileSaved(session: LsIncomingSession, file: LsIncomingFile, uri: String) {
+        val entry = LsReceivedFile(
+            name = file.name,
+            uri = uri,
+            size = file.size,
+            sender = session.sender.alias,
+            time = System.currentTimeMillis()
+        )
+        runOnUiThread {
+            received.add(0, entry)
+            if (received.size > 50) {
+                while (received.size > 50) received.removeAt(received.size - 1)
+            }
+            LocalSendPrefs.addReceived(this, entry)
+            renderReceived()
+        }
+    }
+
+    override fun onSessionFinished(session: LsIncomingSession) {
+        runOnUiThread {
+            receiveProgress?.dismiss()
+            receiveProgress = null
+            receiveBytes.clear()
+            toast("接收完成")
+        }
+    }
+
+    override fun onSessionFailed(session: LsIncomingSession, message: String) {
+        runOnUiThread {
+            receiveProgress?.dismiss()
+            receiveProgress = null
+            receiveBytes.clear()
+            toast(message)
+        }
     }
 
     // ---------------- 选择内容 ----------------
