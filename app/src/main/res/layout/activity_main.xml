@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:letterSpacing="0.01"
-            android:text="@string/qk_title"
+            android:text=""
             android:textColor="@color/qk_text_primary"
             android:textSize="24sp"
             android:textStyle="bold" />
@@ -87,6 +87,7 @@
         android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="94dp"
         android:scrollbars="none"
+        android:visibility="gone"
         android:overScrollMode="never">
 
         <LinearLayout
@@ -182,7 +183,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="@string/home_float_search"
+                android:text=""
                 android:textColor="@color/qk_text_primary"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -204,7 +205,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="@string/home_more_settings"
+                android:text=""
                 android:textColor="@color/qk_text_primary"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -245,7 +246,8 @@
                 android:text="@string/box_hint"
                 android:textColor="@color/white"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
 
         <!-- Quick entries: AI 深度解题 (新) · 极速拍题 -->
@@ -256,7 +258,8 @@
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:clipChildren="false"
-            android:clipToPadding="false">
+            android:clipToPadding="false"
+            android:visibility="gone">
 
             <FrameLayout
                 android:id="@+id/quick_deep"
@@ -343,6 +346,7 @@
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
         android:scrollbars="none"
+        android:visibility="gone"
         android:overScrollMode="never">
 
         <LinearLayout
@@ -407,7 +411,7 @@
 
                 <TextView
                     style="@style/Qk.ActionLabel"
-                    android:text="@string/action_history" />
+                    android:text="" />
             </LinearLayout>
 
             <LinearLayout
@@ -420,7 +424,7 @@
 
                 <TextView
                     style="@style/Qk.ActionLabel"
-                    android:text="@string/action_study" />
+                    android:text="" />
             </LinearLayout>
         </LinearLayout>
 
@@ -463,7 +467,7 @@
 
                     <TextView
                         style="@style/Qk.ActionLabel"
-                        android:text="@string/action_float_search" />
+                        android:text="" />
                 </LinearLayout>
 
                 <TextView
@@ -479,7 +483,8 @@
                     android:text="@string/badge_double_ask"
                     android:textColor="@color/white"
                     android:textSize="10sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:visibility="gone" />
             </FrameLayout>
 
             <LinearLayout
@@ -492,8 +497,9 @@
 
                 <TextView
                     style="@style/Qk.ActionLabel"
-                    android:text="@string/action_album" />
+                    android:text="" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>
 </FrameLayout>
+
