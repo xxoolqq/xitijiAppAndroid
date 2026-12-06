@@ -58,6 +58,7 @@ class CropActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        App.restoreNativeDensity(this)
         setContentView(R.layout.activity_crop)
         io = Executors.newSingleThreadExecutor()
 
@@ -76,6 +77,11 @@ class CropActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         io.shutdown()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        App.restoreNativeDensity(this)
     }
 
     private fun showCapturedImage() {

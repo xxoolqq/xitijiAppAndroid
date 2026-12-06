@@ -43,6 +43,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        App.restoreNativeDensity(this)
         setContentView(R.layout.activity_main)
 
         previewView = findViewById(R.id.camera_preview)
@@ -142,6 +143,11 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         cameraExecutor.shutdown()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        App.restoreNativeDensity(this)
     }
 
     // ---------------- UI ----------------
