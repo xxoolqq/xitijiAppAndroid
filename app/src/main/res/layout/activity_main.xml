@@ -221,6 +221,16 @@
         android:paddingStart="38dp"
         android:paddingEnd="38dp">
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:letterSpacing="0.03"
+            android:text="拍照记录错题"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
         <LinearLayout
             android:id="@+id/dashed_box"
             android:layout_width="match_parent"
@@ -387,6 +397,7 @@
 
     <!-- ============ Bottom action bar ============ -->
     <FrameLayout
+        android:id="@+id/bottom_action_bar"
         android:layout_width="match_parent"
         android:layout_height="108dp"
         android:layout_gravity="bottom"
