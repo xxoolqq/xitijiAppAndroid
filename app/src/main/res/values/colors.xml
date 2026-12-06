@@ -66,5 +66,14 @@
     <color name="ctb_amber_soft">#FFFDF3E3</color>
     <color name="ctb_scrim">#730F1624</color>
     <color name="ic_launcher_bg">#FF42AF3C</color>
+    <color name="ls_bg">#FFF8F4EE</color>
+    <color name="ls_card">#FFFFFFFF</color>
+    <color name="ls_border">#FFE7DFD3</color>
+    <color name="ls_text">#FF2C2A28</color>
+    <color name="ls_text2">#FF8B8278</color>
+    <color name="ls_accent">#FFB07A3F</color>
+    <color name="ls_tag_bg">#FFF6E3C4</color>
+    <color name="ls_tag_text">#FF97652B</color>
+    <color name="ls_pill">#FFF1D6A9</color>
 </resources>
 

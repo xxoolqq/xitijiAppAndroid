@@ -1054,6 +1054,9 @@ class HomeActivity : BaseActivity() {
         findViewById<View>(R.id.menuCamera).setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
         }
+        findViewById<View>(R.id.menuLocalSend).setOnClickListener {
+            startActivity(Intent(this, LocalSendActivity::class.java))
+        }
         findViewById<View>(R.id.logoutBtn).setOnClickListener {
             Sheets.confirm(this, "退出登录", "确定退出当前账号吗？") {
                 Session.clear()
