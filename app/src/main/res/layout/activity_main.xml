@@ -38,6 +38,10 @@
         android:paddingEnd="20dp"
         android:paddingTop="44dp">
 
+        <View
+            android:layout_width="48dp"
+            android:layout_height="1dp" />
+
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
