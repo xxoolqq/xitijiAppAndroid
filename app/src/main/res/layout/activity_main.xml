@@ -336,24 +336,12 @@
 
                 <ImageView
                     style="@style/Qk.ActionIcon"
-                    android:src="@drawable/ic_history" />
+                    android:src="@drawable/ic_history_folder" />
 
                 <TextView
                     style="@style/Qk.ActionLabel"
-                    android:text="" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/action_study"
-                style="@style/Qk.ActionItem">
-
-                <ImageView
-                    style="@style/Qk.ActionIcon"
-                    android:src="@drawable/ic_study" />
-
-                <TextView
-                    style="@style/Qk.ActionLabel"
-                    android:text="" />
+                    android:text="历史|错题"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
@@ -371,64 +359,6 @@
                 android:layout_gravity="center"
                 android:background="@drawable/bg_shutter_inner" />
         </FrameLayout>
-
-        <!-- right group -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|center_vertical"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <FrameLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:clipChildren="false"
-                android:clipToPadding="false">
-
-                <LinearLayout
-                    android:id="@+id/action_float"
-                    style="@style/Qk.ActionItem">
-
-                    <ImageView
-                        style="@style/Qk.ActionIcon"
-                        android:src="@drawable/ic_search_window" />
-
-                    <TextView
-                        style="@style/Qk.ActionLabel"
-                        android:text="" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="top|center_horizontal"
-                    android:layout_marginTop="-6dp"
-                    android:background="@drawable/bg_badge_blue"
-                    android:paddingStart="5dp"
-                    android:paddingEnd="5dp"
-                    android:paddingTop="1dp"
-                    android:paddingBottom="1dp"
-                    android:text="@string/badge_double_ask"
-                    android:textColor="@color/white"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
-            </FrameLayout>
-
-            <LinearLayout
-                android:id="@+id/action_album"
-                style="@style/Qk.ActionItem">
-
-                <ImageView
-                    style="@style/Qk.ActionIcon"
-                    android:src="@drawable/ic_album" />
-
-                <TextView
-                    style="@style/Qk.ActionLabel"
-                    android:text="" />
-            </LinearLayout>
-        </LinearLayout>
     </FrameLayout>
 </FrameLayout>
 

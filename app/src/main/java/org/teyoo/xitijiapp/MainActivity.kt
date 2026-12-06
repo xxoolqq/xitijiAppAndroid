@@ -90,13 +90,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.action_history).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
-        findViewById<View>(R.id.action_study).setOnClickListener { toast(getString(R.string.action_study)) }
-        findViewById<View>(R.id.action_float).setOnClickListener { toast(getString(R.string.action_float_search)) }
         findViewById<View>(R.id.dashed_box).setOnClickListener { takePhoto() }
 
         findViewById<View>(R.id.btn_capture).setOnClickListener { takePhoto() }
-        // no image -> placeholder page
-        findViewById<View>(R.id.action_album).setOnClickListener { openCrop(null) }
 
         selectMode(R.id.mode_single)
         selectBottomTab(R.id.tab_question)
