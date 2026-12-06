@@ -71,8 +71,67 @@ object Sheets {
         dialog.show()
     }
 
-    fun confirm(
-        context: Context,
+    private val SUBJECTS = listOf(
+        "数学", "语文", "英语",
+        "物理", "化学", "生物",
+        "政治", "历史", "地理",
+        "其他"
+    )
+
+    /** 学科选择：三列宫格底部弹层。 */
+    fun subject(context: Context, selected: String?, onPick: (String) -> Unit) {
+        val dialog = bottomDialog(context, R.layout.dialog_subject)
+        val grid = dialog.findViewById<LinearLayout>(R.id.subjectGrid)
+        val dm = context.resources.displayMetrics
+        fun dp(value: Float): Int =
+            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value, dm).toInt()
+
+        val gap = dp(6f)
+        val tileHeight = dp(54f)
+        SUBJECTS.chunked(3).forEach { rowItems ->
+            val row = LinearLayout(context)
+            row.orientation = LinearLayout.HORIZONTAL
+            row.layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            rowItems.forEach { label ->
+                val tile = TextView(context)
+                tile.text = label
+                tile.gravity = Gravity.CENTER
+                tile.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                val isSelected = label == selected
+                tile.setTextColor(
+                    if (isSelected) ContextCompat.getColor(context, R.color.ctb_blue)
+                    else Color.parseColor("#FF1F2937")
+                )
+                tile.setBackgroundResource(
+                    if (isSelected) R.drawable.bg_subject_tile_selected
+                    else R.drawable.bg_subject_tile
+                )
+                val lp = LinearLayout.LayoutParams(0, tileHeight, 1f)
+                lp.setMargins(gap, gap, gap, gap)
+                tile.layoutParams = lp
+                tile.setOnClickListener {
+                    dialog.dismiss()
+                    onPick(label)
+                }
+                row.addView(tile)
+            }
+            repeat(3 - rowItems.size) {
+                val spacer = View(context)
+                val lp = LinearLayout.LayoutParams(0, tileHeight, 1f)
+                lp.setMargins(gap, gap, gap, gap)
+                spacer.layoutParams = lp
+                row.addView(spacer)
+            }
+            grid.addView(row)
+        }
+        dialog.findViewById<View>(R.id.subjectClose).setOnClickListener { dialog.dismiss() }
+        dialog.show()
+    }
+
+    fun confirm(        context: Context,
         title: String,
         message: String,
         confirmText: String = "确定",
