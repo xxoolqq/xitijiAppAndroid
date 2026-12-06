@@ -60,18 +60,12 @@
                     android:gravity="center_horizontal"
                     android:orientation="vertical">
 
-                    <TextView
+                    <ImageView
                         android:layout_width="112dp"
                         android:layout_height="112dp"
-                        android:background="@drawable/bg_logo"
+                        android:contentDescription="习题记"
                         android:elevation="6dp"
-                        android:gravity="center"
-                        android:outlineAmbientShadowColor="#331F6FED"
-                        android:outlineSpotShadowColor="#331F6FED"
-                        android:text="习"
-                        android:textColor="@color/white"
-                        android:textSize="52sp"
-                        android:textStyle="bold" />
+                        android:src="@drawable/logo_app" />
 
                     <TextView
                         android:layout_width="wrap_content"

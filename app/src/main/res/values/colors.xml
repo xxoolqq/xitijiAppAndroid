@@ -65,5 +65,6 @@
     <color name="ctb_amber">#FFC47F17</color>
     <color name="ctb_amber_soft">#FFFDF3E3</color>
     <color name="ctb_scrim">#730F1624</color>
+    <color name="ic_launcher_bg">#FF42AF3C</color>
 </resources>
 
