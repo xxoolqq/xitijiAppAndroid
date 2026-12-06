@@ -20,7 +20,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="搜题历史"
+            android:text="我的错题"
             android:textColor="#FF111827"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -132,7 +132,7 @@
                 android:gravity="center"
                 android:paddingTop="60dp"
                 android:paddingBottom="60dp"
-                android:text="暂无搜题历史"
+                android:text="暂无错题记录"
                 android:textColor="#FF9CA3AF"
                 android:textSize="14sp"
                 android:visibility="gone" />
@@ -143,7 +143,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:gravity="center"
-                android:text="到底了，系统为你保存最近半年1000条搜索历史"
+                android:text="到底了，系统为你保存最近半年1000条错题记录"
                 android:textColor="#FF9CA3AF"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -180,7 +180,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="我的错题"
+                android:text="导出"
                 android:textColor="#FF9CA3AF"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -207,10 +207,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="搜题历史"
+                android:text="我的错题"
                 android:textColor="#FF2F6FED"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
+

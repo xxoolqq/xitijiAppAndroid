@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.TypedValue
@@ -106,7 +107,7 @@ class HistoryActivity : AppCompatActivity() {
         timeFilter.setOnClickListener { pickTime() }
         subjectFilter.setOnClickListener { pickSubject() }
         methodFilter.setOnClickListener { pickMethod() }
-        findViewById<View>(R.id.navWrong).setOnClickListener { switchTab("wrong") }
+        findViewById<View>(R.id.navWrong).setOnClickListener { openExport() }
         findViewById<View>(R.id.navHistory).setOnClickListener { switchTab("history") }
 
         switchTab("history")
@@ -171,7 +172,7 @@ class HistoryActivity : AppCompatActivity() {
         if (list.isEmpty()) {
             historyList.visibility = View.GONE
             emptyText.visibility = View.VISIBLE
-            emptyText.text = if (records.isEmpty()) "暂无搜题历史" else "没有符合筛选条件的记录"
+            emptyText.text = if (records.isEmpty()) "暂无错题记录" else "没有符合筛选条件的记录"
             footerText.visibility = View.GONE
             return
         }
@@ -360,8 +361,8 @@ class HistoryActivity : AppCompatActivity() {
             return
         }
         MaterialAlertDialogBuilder(this)
-            .setTitle("清空搜题历史")
-            .setMessage("将删除全部搜题记录，已保存的图片不会删除。")
+            .setTitle("清空我的错题")
+            .setMessage("将删除全部错题记录，已保存的图片不会删除。")
             .setNegativeButton("取消", null)
             .setPositiveButton("清空") { _, _ -> clearAll() }
             .show()
@@ -381,6 +382,14 @@ class HistoryActivity : AppCompatActivity() {
                 toast("已清空")
             }
         }
+    }
+
+    private fun openExport() {
+        val intent = Intent(this, HomeActivity::class.java)
+        intent.putExtra("tab", "download")
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        startActivity(intent)
+        finish()
     }
 
     private fun switchTab(tab: String) {
